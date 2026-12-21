@@ -41,7 +41,9 @@ echo "==> ③ 家庭 token（已存在则保留，避免旧链接失效）"
 if [ ! -s /etc/kuakua/family_token ]; then
   openssl rand -hex 32 > /etc/kuakua/family_token
 fi
-chmod 600 /etc/kuakua/family_token
+# API 服务以 kuakua 用户运行，必须能读到 token；root 组可读，其它用户不可读
+chown root:kuakua /etc/kuakua/family_token
+chmod 640 /etc/kuakua/family_token
 
 echo "==> ④ 初始化数据库（不覆盖已有数据）"
 runuser -u kuakua -- env TZ=Asia/Shanghai node --experimental-sqlite /opt/kuakua/server.js --init
@@ -100,6 +102,10 @@ CRON
 
 echo "==> ⑪ 验证"
 TOKEN=$(cat /etc/kuakua/family_token)
+# 关键：API 以 kuakua 用户运行，必须能读到 token，否则所有 API 都会 401
+if ! runuser -u kuakua -- test -r /etc/kuakua/family_token; then
+  echo "错误：kuakua 用户读不到 /etc/kuakua/family_token，API 会全部返回 401"; exit 1;
+fi
 curl -s -o /dev/null -w "首页 HTTP %{http_code}\n" "https://$DOMAIN/"
 curl -s -o /dev/null -w "无 token API HTTP %{http_code}（应为 401）\n" "https://$DOMAIN/api/notes"
 echo -n "带 token /api/stats："
