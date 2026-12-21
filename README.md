@@ -28,10 +28,10 @@
 
 > 海外服务器不需要 ICP 备案。但如果以后要把链接塞进**微信小程序的 webview 业务域名**，微信侧仍要求备案域名；家庭自用直接把链接收藏到微信/手机主屏幕即可，不受影响。
 
-**三条命令**（把 `OWNER` 换成仓库所属 GitHub 用户名，`kuakua.example.com` 换成你的真实域名）：
+**三条命令**（只需把 `kuakua.example.com` 换成你的真实域名）：
 
 ```bash
-git clone https://github.com/OWNER/kuakua-bottle.git /opt/kuakua-src
+git clone https://github.com/qn1010/kuakua-bottle.git /opt/kuakua-src
 cd /opt/kuakua-src
 DOMAIN=kuakua.example.com sudo -E bash deploy.sh
 ```
