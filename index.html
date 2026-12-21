@@ -162,13 +162,13 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .bottle .rope{position:absolute;top:46px;left:56px;width:74px;height:15px;border-radius:8px;
   background:repeating-linear-gradient(118deg,#d7a869 0 4px,#8a5f34 4px 8px);
   box-shadow:0 3px 7px #0007,inset 0 2px 2px #ffffff44;z-index:6}
-.bottle .tagstring{position:absolute;top:56px;left:124px;width:2px;height:30px;
-  background:linear-gradient(#c99a5e,#e0c08a);transform:rotate(26deg);transform-origin:top;z-index:6}
-.bottle .tag{position:absolute;top:78px;left:132px;width:50px;height:36px;border-radius:7px;
+.bottle .tagstring{position:absolute;top:52px;left:128px;width:3px;height:38px;
+  background:linear-gradient(#c99a5e,#e0c08a);transform:rotate(14deg);transform-origin:top;z-index:6}
+.bottle .tag{position:absolute;top:82px;left:106px;width:64px;height:46px;border-radius:9px;
   background:linear-gradient(160deg,#f3fbff,#cfe6f5);border:1px solid #fff;
-  box-shadow:0 4px 10px #0007,inset 0 2px 3px #fff;transform:rotate(11deg);z-index:7;
-  color:#3d6b8a;font-weight:800;font-size:15px;line-height:34px;text-align:center;letter-spacing:.06em}
-.bottle .tag::before{content:"";position:absolute;top:4px;left:21px;width:6px;height:6px;
+  box-shadow:0 4px 10px #0007,inset 0 2px 3px #fff;transform:rotate(8deg);z-index:7;
+  color:#3d6b8a;font-weight:800;font-size:19px;line-height:44px;text-align:center;letter-spacing:.06em}
+.bottle .tag::before{content:"";position:absolute;top:4px;left:28px;width:8px;height:8px;
   border-radius:50%;background:#8fb4cc;box-shadow:inset 0 1px 2px #456}
 /* 瓶身玻璃 */
 .bottle .glass{position:absolute;top:56px;left:0;width:186px;height:246px;overflow:hidden;
@@ -181,8 +181,8 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .bottle-unit:nth-child(3) .glass{animation-delay:-4s}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-6px) rotate(.5deg)}}
 .bottle .tint{position:absolute;inset:0;pointer-events:none}
-.bottle-unit.dad .tint{background:linear-gradient(180deg,#6fb3c908,#6fb3c933)}
-.bottle-unit.baby .tint{background:linear-gradient(180deg,#e8ad4b08,#e8ad4b38)}
+.bottle-unit.dad .tint{background:linear-gradient(180deg,#e8ad4b08,#e8ad4b38)}
+.bottle-unit.baby .tint{background:linear-gradient(180deg,#6fb3c908,#6fb3c933)}
 .bottle-unit.mom .tint{background:linear-gradient(180deg,#e2838d08,#e2838d33)}
 .bottle .shine{position:absolute;left:18px;top:34px;width:15px;height:130px;border-radius:15px;
   background:#ffffffb8;filter:blur(3px);transform:rotate(7deg);pointer-events:none;z-index:5}
@@ -198,8 +198,8 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
   60%{box-shadow:0 0 0 34px #ffe6a055}100%{box-shadow:0 0 0 52px #ffd76a00}}
 .bottle .base-glow{position:absolute;bottom:-14px;left:18px;right:18px;height:56px;border-radius:99px;
   filter:blur(18px);opacity:.55;pointer-events:none}
-.bottle-unit.dad .base-glow{background:#6fb3c9}
-.bottle-unit.baby .base-glow{background:#e8ad4b}
+.bottle-unit.dad .base-glow{background:#e8ad4b}
+.bottle-unit.baby .base-glow{background:#6fb3c9}
 .bottle-unit.mom .base-glow{background:#e2838d}
 .bottle .bubbles i{position:absolute;bottom:10px;width:6px;height:6px;border-radius:50%;
   background:#ffffffcc;animation:bub 7s linear infinite;opacity:0;z-index:2}
@@ -208,7 +208,7 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .bottle-unit.golden .halo{animation:goldpulse 2.6s ease-in-out infinite}
 @keyframes goldpulse{0%,100%{box-shadow:0 0 34px 12px #ffd76a70}50%{box-shadow:0 0 62px 26px #ffe6a0b8}}
 .bottle-unit.golden .glass{border-color:#ffe6a0}
-.bottle-unit.golden .name,.bottle-unit.golden .cnt{color:#ffe08a;text-shadow:0 0 14px #ffd76a}
+.bottle-unit.golden .cnt{color:#ffe08a;text-shadow:0 0 14px #ffd76a}
 .gold-sweep{position:absolute;top:56px;left:0;right:0;bottom:0;pointer-events:none;z-index:8;
   border-radius:46% 46% 38% 38% / 17% 17% 12% 12%;opacity:0;
   background:linear-gradient(115deg,transparent 38%,#fff4c78c 50%,transparent 62%);
@@ -347,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     <div class="brand">夸夸瓶</div>
     <div class="bottles" id="bottles">
       <div class="bottle-unit dad" data-to="dad">
-        <div class="name">爸爸的宝瓶</div><div class="cnt" id="cnt-dad"></div>
+        <div class="cnt" id="cnt-dad"></div>
         <div class="bottle"><div class="base-glow"></div><div class="halo"></div><div class="gold-sweep"></div>
           <div class="cork"></div><div class="lip"></div><div class="neck"></div><div class="rope"></div>
           <div class="tagstring"></div><div class="tag">爸爸</div>
@@ -359,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
         </div>
       </div>
       <div class="bottle-unit baby" data-to="baby">
-        <div class="name">宝宝的宝瓶</div><div class="cnt" id="cnt-baby"></div>
+        <div class="cnt" id="cnt-baby"></div>
         <div class="bottle"><div class="base-glow"></div><div class="halo"></div><div class="gold-sweep"></div>
           <div class="cork"></div><div class="lip"></div><div class="neck"></div><div class="rope"></div>
           <div class="tagstring"></div><div class="tag">宝宝</div>
@@ -371,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
         </div>
       </div>
       <div class="bottle-unit mom" data-to="mom">
-        <div class="name">妈妈的宝瓶</div><div class="cnt" id="cnt-mom"></div>
+        <div class="cnt" id="cnt-mom"></div>
         <div class="bottle"><div class="base-glow"></div><div class="halo"></div><div class="gold-sweep"></div>
           <div class="cork"></div><div class="lip"></div><div class="neck"></div><div class="rope"></div>
           <div class="tagstring"></div><div class="tag">妈妈</div>
