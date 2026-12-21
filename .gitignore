@@ -1,0 +1,18 @@
+# 数据库与备份绝不入库
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.json.bak
+backups/
+
+# 家庭凭证（真实值在服务器 /etc/kuakua/family_token）
+family_token
+*_token
+*.pem
+
+# 日志与编辑器
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

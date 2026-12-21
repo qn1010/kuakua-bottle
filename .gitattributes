@@ -1,0 +1,3 @@
+# 服务器是 Linux，所有脚本/配置必须 LF；Windows 下 core.autocrlf 会把它们变成 CRLF，
+# 导致 deploy.sh 在 Linux 上报 "bad interpreter" / "$'\r': command not found"。
+* text=auto eol=lf
