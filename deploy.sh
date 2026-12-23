@@ -26,7 +26,10 @@ if ! command -v node >/dev/null || [ "$(node -p 'parseInt(process.versions.node)
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get install -y nodejs
 fi
+NODE_BIN=$(command -v node)
+case "$NODE_BIN" in /*) ;; *) echo "无法定位 node 可执行文件"; exit 1;; esac
 node -v
+echo "    node 路径：$NODE_BIN"
 
 echo "==> ② 用户与目录"
 id -u kuakua >/dev/null 2>&1 || useradd -r -s /usr/sbin/nologin kuakua
@@ -34,7 +37,9 @@ mkdir -p /opt/kuakua/web /var/lib/kuakua /var/backups/kuakua /etc/kuakua /var/ww
 cp "$HERE/server.js" /opt/kuakua/server.js
 cp "$HERE/index.html" /opt/kuakua/web/index.html
 cp "$HERE/backup.sh" /opt/kuakua/backup.sh
+[ -f "$HERE/diagnose.sh" ] && cp "$HERE/diagnose.sh" /opt/kuakua/diagnose.sh
 chmod +x /opt/kuakua/backup.sh
+[ -f /opt/kuakua/diagnose.sh ] && chmod +x /opt/kuakua/diagnose.sh
 chown -R kuakua:kuakua /var/lib/kuakua /var/backups/kuakua
 
 echo "==> ③ 家庭 token（已存在则保留，避免旧链接失效）"
@@ -46,13 +51,20 @@ chown root:kuakua /etc/kuakua/family_token
 chmod 640 /etc/kuakua/family_token
 
 echo "==> ④ 初始化数据库（不覆盖已有数据）"
-runuser -u kuakua -- env TZ=Asia/Shanghai node --experimental-sqlite /opt/kuakua/server.js --init
+runuser -u kuakua -- env TZ=Asia/Shanghai "$NODE_BIN" --experimental-sqlite /opt/kuakua/server.js --init
 
 echo "==> ⑤ systemd"
-cp "$HERE/kuakua.service" /etc/systemd/system/kuakua.service
+sed "s|/usr/bin/node|$NODE_BIN|" "$HERE/kuakua.service" > /etc/systemd/system/kuakua.service
 systemctl daemon-reload
-systemctl enable --now kuakua
+systemctl enable kuakua
+# 关键：重新部署必须 restart，enable --now 不会重启已在运行的旧进程，后端会一直是旧代码
+systemctl restart kuakua
 sleep 1
+if ! systemctl is-active --quiet kuakua; then
+  echo "kuakua 启动失败："
+  journalctl -u kuakua -n 30 --no-pager || true
+  exit 1
+fi
 systemctl is-active kuakua
 
 echo "==> ⑥ Nginx 阶段 A：仅 80，供 ACME 验证"
@@ -108,6 +120,8 @@ if ! runuser -u kuakua -- test -r /etc/kuakua/family_token; then
 fi
 curl -s -o /dev/null -w "首页 HTTP %{http_code}\n" "https://$DOMAIN/"
 curl -s -o /dev/null -w "无 token API HTTP %{http_code}（应为 401）\n" "https://$DOMAIN/api/notes"
+curl -s -o /dev/null -w "带 token POST 空内容 HTTP %{http_code}（应为 400，验证写入链路可达且不产生数据）\n" \
+  -X POST -H "X-Family-Token: $TOKEN" -H 'Content-Type: application/json' -d '{}' "https://$DOMAIN/api/notes"
 echo -n "带 token /api/stats："
 curl -fsS -H "X-Family-Token: $TOKEN" "https://$DOMAIN/api/stats"; echo
 echo

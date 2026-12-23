@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath fill='%23ff7a90' d='M16 29C14 27 2 19 2 11C2 5 6 2 11 2C13.4 2 15.4 3.3 16 5C16.6 3.3 18.6 2 21 2C26 2 30 5 30 11C30 19 18 27 16 29Z'/%3E%3C/svg%3E">
 <title>夸夸瓶</title>
 <style>
 :root{
@@ -132,7 +134,9 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .demo-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#3a2a10;
   background:linear-gradient(#ffe6a0,#f0bd5e);padding:3px 10px;border-radius:99px;margin-bottom:8px;position:relative}
 .demo .brand{text-align:center;font-size:30px;font-weight:800;letter-spacing:.34em;color:#ffe6a0;
-  text-shadow:0 0 18px #ffd76a99,0 4px 14px #0008;margin:2px 0 12px;position:relative;padding-left:.34em}
+  text-shadow:0 0 18px #ffd76a99,0 4px 14px #0008;margin:2px 0 6px;position:relative;padding-left:.34em}
+.month-badge{display:block;width:fit-content;margin:0 auto 10px;font-size:11px;letter-spacing:.12em;color:#ffe6a0;
+  background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:2px 13px;position:relative}
 .demo h3{border:0;padding:0;margin:4px 0 2px;font-size:19px;color:#fff;position:relative}
 .demo .small{margin-bottom:8px;color:#c6cef3;position:relative}
 .bottles{display:flex;gap:30px;justify-content:center;align-items:flex-end;flex-wrap:wrap;
@@ -143,7 +147,45 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .bottle-unit.active{transform:scale(1.14) translateY(-4px);z-index:5}
 .bottle-unit.dim{opacity:.74;transform:scale(.93)}
 .bottle-unit .name{font-weight:700;font-size:15px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 8px #0008}
-.bottle-unit .cnt{font-size:11.5px;color:#c6cef3;min-height:18px}
+.bottle-unit .cnt{min-height:20px;line-height:20px}
+.bottle-unit .cnt .crown{display:inline-block;color:#ffe08a;font-size:17px;line-height:1;
+  text-shadow:0 0 10px #ffd76a,0 0 22px #ffb44399;animation:crownGlow 2.2s ease-in-out infinite}
+@keyframes crownGlow{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.18);opacity:1}}
+.bottle-unit.champion .tag{background:linear-gradient(160deg,#fff4c9,#ffd76a);border-color:#fff3c4;color:#6a4306;
+  box-shadow:0 4px 14px #0008,0 0 18px #ffd76a99,inset 0 2px 3px #fff}
+.bottle-unit.champion .halo{animation:champHalo 2.3s ease-in-out infinite}
+@keyframes champHalo{0%,100%{box-shadow:0 0 46px 18px #ffd76a99,0 0 96px 34px #ffb4433d,inset 0 0 34px #ffe6a066}
+  50%{box-shadow:0 0 86px 34px #ffe6a0e6,0 0 150px 64px #ffb44378,inset 0 0 52px #fff3c4a6}}
+/* 冠军瓶外圈更明显的金色光雾（放在 .bottle 内，随移动端缩放） */
+.bottle-unit.champion .bottle::before,
+.demo.celebrating .bottle-unit.celebrate-champ .bottle::before{content:"";position:absolute;left:50%;top:56%;
+  width:320px;height:390px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;filter:blur(7px);
+  background:radial-gradient(closest-side,rgba(255,232,168,.62) 0%,rgba(255,205,104,.36) 36%,rgba(255,176,62,.18) 58%,rgba(255,176,62,0) 76%);
+  animation:champAura 2.5s ease-in-out infinite}
+@keyframes champAura{0%,100%{opacity:.68;transform:translate(-50%,-50%) scale(.93)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+/* 冠军瓶周围飘动的星星 */
+.champ-stars{display:none;position:absolute;left:-38px;right:-38px;top:-16px;bottom:-22px;pointer-events:none;z-index:9}
+.bottle-unit.champion .champ-stars,
+.demo.celebrating .bottle-unit.celebrate-champ .champ-stars{display:block}
+.champ-stars i{position:absolute;font-style:normal;line-height:1;color:#ffe6a0;opacity:0;
+  text-shadow:0 0 8px #ffd76a,0 0 18px #ffb443d9,0 0 30px #ffcf6a99;animation:starFloat 4.8s ease-in-out infinite}
+.champ-stars i:nth-child(even){color:#fff7dc}
+.champ-stars i:nth-child(1){left:2%;top:34%;font-size:17px;animation-duration:4.3s;animation-delay:-.4s}
+.champ-stars i:nth-child(2){right:1%;top:26%;font-size:13px;animation-duration:5.1s;animation-delay:-1.8s}
+.champ-stars i:nth-child(3){left:8%;top:62%;font-size:12px;animation-duration:4.6s;animation-delay:-3s}
+.champ-stars i:nth-child(4){right:7%;top:58%;font-size:16px;animation-duration:3.9s;animation-delay:-1s}
+.champ-stars i:nth-child(5){left:25%;top:4%;font-size:12px;animation-duration:4.9s;animation-delay:-2.3s}
+.champ-stars i:nth-child(6){right:22%;top:2%;font-size:15px;animation-duration:4.4s;animation-delay:-3.5s}
+.champ-stars i:nth-child(7){left:0%;top:50%;font-size:10px;animation-duration:5.4s;animation-delay:-.7s}
+.champ-stars i:nth-child(8){right:0%;top:44%;font-size:11px;animation-duration:4.1s;animation-delay:-2s}
+.champ-stars i:nth-child(9){left:15%;top:83%;font-size:14px;animation-duration:5s;animation-delay:-1.3s}
+.champ-stars i:nth-child(10){right:13%;top:81%;font-size:12px;animation-duration:4.5s;animation-delay:-2.8s}
+@keyframes starFloat{0%{opacity:0;transform:translateY(10px) scale(.4) rotate(-25deg)}
+  16%{opacity:1}55%{opacity:1;transform:translateY(-12px) scale(1.12) rotate(8deg)}
+  100%{opacity:0;transform:translateY(-40px) scale(.5) rotate(38deg)}}
+.demo.celebrating .bottle-unit.celebrate-champ .champ-stars i{animation-duration:3s !important;color:#fffdf0;
+  text-shadow:0 0 10px #fff,0 0 20px #ffd76a,0 0 36px #ffb443}
 .bottle-unit .pick{font-size:11.5px;font-weight:700;color:#ffe08a;opacity:0;transition:.3s;height:18px}
 .bottle-unit.active .pick{opacity:1}
 .bottle{width:186px;height:306px;margin:12px auto 8px;position:relative}
@@ -204,8 +246,8 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .bottle .bubbles i{position:absolute;bottom:10px;width:6px;height:6px;border-radius:50%;
   background:#ffffffcc;animation:bub 7s linear infinite;opacity:0;z-index:2}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-180px);opacity:0}}
-/* 30 颗爱心达成：金光宝瓶 */
-.bottle-unit.golden .halo{animation:goldpulse 2.6s ease-in-out infinite}
+/* 50 颗爱心达成：金光宝瓶（阈值由后端 CFG.gold 决定） */
+.bottle-unit.golden:not(.champion) .halo{animation:goldpulse 2.6s ease-in-out infinite}
 @keyframes goldpulse{0%,100%{box-shadow:0 0 34px 12px #ffd76a70}50%{box-shadow:0 0 62px 26px #ffe6a0b8}}
 .bottle-unit.golden .glass{border-color:#ffe6a0}
 .bottle-unit.golden .cnt{color:#ffe08a;text-shadow:0 0 14px #ffd76a}
@@ -215,16 +257,15 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
   background-size:280% 100%}
 .bottle-unit.golden .gold-sweep{opacity:1;animation:sweep 3.2s linear infinite}
 @keyframes sweep{0%{background-position:220% 0}100%{background-position:-80% 0}}
-/* 五彩爱心 */
+/* 五彩爱心：数量与实际收到一致，最多装满 50 颗（尺寸由脚本按数量自适应） */
 .hearts{position:absolute;inset:20px 12px 12px;z-index:3}
-.heart{position:absolute;width:40px;height:38px;cursor:pointer;filter:drop-shadow(0 0 9px var(--c));
+.heart{position:absolute;width:40px;height:38px;cursor:pointer;filter:drop-shadow(0 0 var(--glow,8px) var(--c));
   animation:bob 4.6s ease-in-out infinite}
 .heart svg{width:100%;height:100%;display:block;overflow:visible}
 .heart .hp{fill:var(--c)}
 .heart .hl{fill:#ffffff9e}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-5px) rotate(var(--r))}}
-.more-hearts{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:10px;
-  color:#fff;text-shadow:0 1px 4px #000;z-index:7}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}
+  50%{transform:translateY(var(--bob,-5px)) rotate(var(--r))}}
 /* 投瓶特效粒子 */
 .spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:20;
   animation:sparkup 1.2s ease-out forwards}
@@ -255,6 +296,8 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .btn{border:0;border-radius:12px;padding:12px 22px;font-size:13.5px;font-weight:700;cursor:pointer;
   font-family:inherit;background:var(--amber);color:#fff;box-shadow:0 4px 12px rgba(200,134,43,.3);transition:transform .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.bottle-unit:focus-visible{outline:2px solid #ffe08a;outline-offset:6px;border-radius:20px}
 .links{text-align:center;margin-top:12px;font-size:12px;color:#c6cef3;position:relative;display:flex;gap:14px;justify-content:center}
 .links button{border:0;background:none;color:#e8ecff;font-size:12.5px;font-family:inherit;
   text-decoration:none;padding:3px 8px;cursor:pointer}
@@ -282,8 +325,8 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
   max-width:900px;margin:14px auto 0;position:relative;color:var(--ink);box-shadow:0 10px 30px #0006}
 .list-panel h4{margin:0 0 4px;font-size:15px}
 .list-panel .small{color:var(--ink3);font-size:11.5px;margin-bottom:10px}
-.list-scroll{max-height:320px;overflow:auto;border:1px solid var(--line2);border-radius:10px}
-.list-panel table{margin:0;box-shadow:none;font-size:12.5px;border-radius:0}
+.list-scroll{max-height:320px;overflow:auto;border:1px solid var(--line2);border-radius:10px;-webkit-overflow-scrolling:touch}
+.list-panel table{margin:0;box-shadow:none;font-size:12.5px;border-radius:0;min-width:560px}
 .list-panel th{position:sticky;top:0;z-index:2}
 .list-panel td{padding:8px 10px}
 .list-panel .row-act{border:0;background:none;color:var(--amber);font-family:inherit;font-size:12px;
@@ -298,9 +341,129 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .list-panel .ed-actions button.gh{background:#f1e8d8;color:#8a5a1c}
 .list-panel .time-cell{white-space:nowrap;font-size:11.5px;color:var(--ink2)}
 .list-panel .time-cell small{display:block;color:var(--ink3);font-size:10px}
+.rec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.rec-head h4{margin:0}
+.rec-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.rec-filters label{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ink3)}
+.rec-filters select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;
+  font-family:inherit;color:var(--ink);background:#fff;outline:none}
+.rec-filters select:focus{border-color:var(--amber);box-shadow:0 0 0 2px #f5e2bd}
+.month-chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.month-chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:5px 10px;font-size:11px;
+  font-family:inherit;color:var(--ink2);cursor:pointer;line-height:1.5;text-align:left;transition:.15s}
+.month-chip b{display:block;font-size:11.5px;color:#8a5a1c}
+.month-chip small{font-size:10px;color:var(--ink3)}
+.month-chip:hover{border-color:#e4c99d;background:#fffaf0}
+.month-chip.on{border-color:var(--amber);background:var(--amber-l);box-shadow:0 0 0 2px #f5e2bd}
+.rec-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-bottom:8px;min-height:22px}
+.rec-summary button{border:0;border-radius:99px;padding:4px 11px;font-size:11px;font-weight:700;font-family:inherit;
+  cursor:pointer;background:var(--amber);color:#fff;box-shadow:0 3px 8px rgba(200,134,43,.25)}
+.rec-summary button[hidden]{display:none}
 .anim-timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
 .anim-timeline div{background:#fffdf9;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11px;text-align:center}
 .anim-timeline div b{display:block;color:var(--amber);font-size:11.5px}
+/* ===== 月末庆典 ===== */
+.celebrate{position:fixed;inset:0;z-index:2000;display:none;overflow:hidden;pointer-events:none;
+  background:radial-gradient(900px 620px at 50% 30%,rgba(58,72,142,.56),rgba(7,11,30,.86))}
+.celebrate.show{display:block;pointer-events:auto;animation:celFade .5s ease both}
+.celebrate.out{animation:celOut .45s ease both}
+.celebrate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.celebrate-card{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:min(560px,calc(100% - 34px));
+  text-align:center;padding:20px 22px 18px;border-radius:24px;color:#4a3424;z-index:2;
+  background:linear-gradient(160deg,rgba(255,251,243,.97),rgba(255,235,205,.95));
+  box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 55px rgba(255,213,110,.28);
+  animation:celCard .75s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes celFade{from{opacity:0}to{opacity:1}}
+@keyframes celOut{from{opacity:1}to{opacity:0}}
+@keyframes celCard{from{opacity:0;transform:translate(-50%,26px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.celebrate-kicker{font-size:11px;letter-spacing:.22em;font-weight:800;color:#b37a1d}
+.celebrate-title{font-size:clamp(22px,4vw,31px);font-weight:900;letter-spacing:.04em;color:#8a4f12;margin:5px 0 3px}
+.celebrate-sub{font-size:13px;color:#6d6055;line-height:1.7}
+.celebrate-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cel-pill{font-size:11.5px;background:#fff8e9;border:1px solid #efd9ae;border-radius:99px;padding:3px 11px;color:#7b5a25}
+.cel-pill b{color:#a26213}
+.cel-pill.champ{background:#ffe4ea;border-color:#f1b9c4;color:#a9475a}
+.celebrate-champs{margin-top:11px;font-size:14px;font-weight:800;color:#a9475a;min-height:20px}
+.celebrate-actions{display:flex;gap:10px;justify-content:center;margin-top:13px}
+.celebrate-actions button{border:0;font-family:inherit;cursor:pointer;border-radius:99px;padding:9px 18px;
+  font-size:12.5px;font-weight:700;background:linear-gradient(135deg,#f6b84a,#e98b3a);color:#fff;
+  box-shadow:0 6px 18px rgba(200,120,30,.35)}
+.celebrate-actions button.ghost{background:#f4e6cf;color:#8a5a1c;box-shadow:none}
+.demo.celebrating .bottle-unit{animation:unitSway 4.2s ease-in-out infinite}
+.demo.celebrating .bottle-unit:nth-child(2){animation-delay:.4s}
+.demo.celebrating .bottle-unit:nth-child(3){animation-delay:.8s}
+@keyframes unitSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.demo.celebrating .heart{animation:heartParty 1.9s ease-in-out infinite !important}
+@keyframes heartParty{0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-7px) scale(1.12)}}
+.demo.celebrating .bottle-unit.celebrate-champ .halo{animation:champBurst 1.15s ease-in-out infinite}
+@keyframes champBurst{0%,100%{box-shadow:0 0 54px 22px #ffd76aa6,0 0 110px 44px #ffb44352}
+  50%{box-shadow:0 0 104px 46px #fff0b6f0,0 0 180px 78px #ffb443a6}}
+.demo.celebrating .bottle-unit.celebrate-champ .bottle::before{animation-duration:1.5s}
+.demo.celebrating .bottle-unit.celebrate-champ .glass{border-color:#ffe6a0}
+@media(max-width:560px){
+  .celebrate-card{bottom:4%;padding:16px 15px 14px;border-radius:20px}
+  .celebrate-actions button{padding:8px 14px;font-size:12px}
+}
+/* ===== 回忆模式：十颗悬浮爱心 + 可收起纸条卡片 ===== */
+.mem-layer{position:fixed;inset:0;z-index:900;display:none;pointer-events:none;overflow:hidden;
+  background:radial-gradient(760px 560px at 50% 44%,rgba(22,30,72,.20),rgba(6,9,24,.64))}
+.mem-layer.show{display:block;animation:memBackdrop .35s ease both}
+@keyframes memBackdrop{from{opacity:0}to{opacity:1}}
+.mem-bar{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;
+  max-width:calc(100vw - 20px);padding:6px 7px 6px 14px;border-radius:99px;pointer-events:auto;white-space:nowrap;
+  background:rgba(18,24,56,.88);border:1px solid #ffffff30;color:#e8ecff;font-size:12px;line-height:1.4;
+  box-shadow:0 8px 26px rgba(0,0,0,.42);backdrop-filter:blur(10px);
+  animation:memBarIn .45s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes memBarIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.mem-bar .mem-tip{overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.mem-bar button{border:0;font-family:inherit;cursor:pointer;font-size:12px;font-weight:700;padding:5px 12px;
+  border-radius:99px;flex:none;transition:filter .2s,background .2s}
+#mem-shuffle{background:linear-gradient(135deg,#ffe08a,#f6b84a);color:#4a3208;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+#mem-shuffle:hover{filter:brightness(1.07)}
+#mem-close{background:#ffffff1f;color:#e8ecff}
+#mem-close:hover{background:#ffffff36}
+.mem-heart{position:absolute;pointer-events:auto;cursor:pointer;z-index:2;outline:none;
+  -webkit-tap-highlight-color:transparent;
+  animation:memPop .58s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--in,0s)}
+.mem-heart .mem-float{display:block;width:100%;height:100%;
+  animation:memFloat var(--dur,6.6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.mem-heart svg{width:100%;height:100%;display:block;overflow:visible;
+  transition:transform .26s cubic-bezier(.2,.9,.3,1.3)}
+.mem-heart .mp{fill:var(--c);filter:drop-shadow(0 0 9px var(--c)) drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.mem-heart .mh{fill:#ffffffa8}
+.mem-heart:hover svg,.mem-heart:focus-visible svg{transform:scale(1.14)}
+.mem-heart.open svg{transform:scale(1.2)}
+.mem-heart.open .mp{filter:drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 30px var(--c))}
+.mem-heart.open::before{content:"";position:absolute;inset:-12%;border-radius:50%;border:2px solid var(--c);
+  pointer-events:none;animation:memRing 1.7s ease-out infinite}
+.mem-heart:focus-visible{filter:drop-shadow(0 0 5px #fff)}
+@keyframes memPop{0%{opacity:0;transform:scale(.2) translateY(26px)}
+  62%{opacity:1;transform:scale(1.14) translateY(-5px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes memFloat{0%,100%{transform:translate(0,0) rotate(var(--tilt,-4deg))}
+  30%{transform:translate(calc(var(--dx,6px) * .75),calc(var(--dy,-12px) * .85)) rotate(calc(var(--tilt,-4deg) + 6deg))}
+  60%{transform:translate(var(--dx,6px),var(--dy,-12px)) rotate(calc(var(--tilt,-4deg) + 1deg))}
+  82%{transform:translate(calc(var(--dx,6px) * -.4),calc(var(--dy,-12px) * .45)) rotate(calc(var(--tilt,-4deg) - 5deg))}}
+@keyframes memRing{0%{transform:scale(.72);opacity:.75}100%{transform:scale(1.28);opacity:0}}
+.mem-card{position:fixed;z-index:20;display:none;pointer-events:auto;width:min(262px,calc(100vw - 20px));
+  max-height:min(46vh,310px);overflow-y:auto;overscroll-behavior:contain;text-align:left;
+  background:linear-gradient(168deg,#fffdf8,#fff2dd 88%);border:1px solid #f0dcb9;border-top:3px solid var(--c,#ffd76a);
+  border-radius:16px;padding:12px 15px 10px;color:#4a3c2d;font-size:13.5px;line-height:1.72;
+  box-shadow:0 20px 48px rgba(0,0,0,.5),0 0 26px rgba(255,215,106,.14);
+  animation:memCardIn .3s cubic-bezier(.2,.9,.3,1.25) both}
+.mem-card.show{display:block}
+@keyframes memCardIn{from{opacity:0;transform:scale(.86) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mem-card .mem-text{font-weight:700;color:#4b3a25;word-break:break-word}
+.mem-card .mem-text::before{content:"“";color:#c8862b;font-weight:900;margin-right:1px}
+.mem-card .mem-text::after{content:"”";color:#c8862b;font-weight:900;margin-left:1px}
+.mem-card .mem-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:8px;padding-top:7px;
+  border-top:1px dashed #e8d4b2;font-size:11.5px;color:#8b6b3f;font-weight:700}
+.mem-card .mem-meta i{font-style:normal;color:#a98a5b;font-weight:400}
+.mem-card .mem-foot{margin-top:3px;font-size:10.5px;color:#a58b66}
+@media(max-width:560px){
+  .mem-bar{top:8px;padding:5px 6px 5px 11px;font-size:11.5px;gap:6px}
+  .mem-bar button{font-size:11.5px;padding:5px 10px}
+}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color:var(--ink3)}
 
 @media(max-width:820px){
@@ -319,6 +482,17 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
   .composer .btn{width:100%}
   .list-scroll{max-height:280px}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  body{padding:8px}
+  .demo{padding:10px 6px;border-radius:18px}
+  .bottles{flex-wrap:nowrap;gap:0;min-height:300px;align-items:flex-end}
+  .bottle-unit{width:33.333%}
+  .bottle-unit .name{font-size:12px}
+  .bottle{transform:scale(.54);transform-origin:top center;height:306px;margin-bottom:-140px}
+  .bottle-unit.active .bottle{transform:scale(.6)}
+  .composer{padding:12px 10px}
+  .stat-card .v{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
@@ -346,8 +520,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
       <i style="left:41%;top:72%;font-size:11px;animation-delay:1.6s">★</i><i style="left:70%;top:80%;font-size:12px;animation-delay:2.7s">★</i></div>
     <div class="floor"></div>
     <div class="brand">夸夸瓶</div>
+    <div class="month-badge" id="month-badge"></div>
     <div class="bottles" id="bottles">
-      <div class="bottle-unit dad" data-to="dad">
+      <div class="bottle-unit dad" data-to="dad" role="button" tabindex="0" aria-label="选择爸爸的宝瓶">
         <div class="cnt" id="cnt-dad"></div>
         <div class="bottle"><div class="base-glow"></div><div class="halo"></div><div class="gold-sweep"></div>
           <div class="cork"></div><div class="lip"></div><div class="neck"></div><div class="rope"></div>
@@ -357,9 +532,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
             <div class="hearts" id="hearts-dad"></div>
             <div class="shine"></div><div class="shine2"></div><div class="rim"></div>
           </div>
+          <div class="champ-stars" aria-hidden="true"><i>✦</i><i>★</i><i>✧</i><i>✦</i><i>★</i><i>✧</i><i>✦</i><i>★</i><i>✧</i><i>✦</i></div>
         </div>
       </div>
-      <div class="bottle-unit baby" data-to="baby">
+      <div class="bottle-unit baby" data-to="baby" role="button" tabindex="0" aria-label="选择宝宝的宝瓶">
         <div class="cnt" id="cnt-baby"></div>
         <div class="bottle"><div class="base-glow"></div><div class="halo"></div><div class="gold-sweep"></div>
           <div class="cork"></div><div class="lip"></div><div class="neck"></div><div class="rope"></div>
@@ -369,9 +545,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
             <div class="hearts" id="hearts-baby"></div>
             <div class="shine"></div><div class="shine2"></div><div class="rim"></div>
           </div>
+          <div class="champ-stars" aria-hidden="true"><i>✦</i><i>★</i><i>✧</i><i>✦</i><i>★</i><i>✧</i><i>✦</i><i>★</i><i>✧</i><i>✦</i></div>
         </div>
       </div>
-      <div class="bottle-unit mom" data-to="mom">
+      <div class="bottle-unit mom" data-to="mom" role="button" tabindex="0" aria-label="选择妈妈的宝瓶">
         <div class="cnt" id="cnt-mom"></div>
         <div class="bottle"><div class="base-glow"></div><div class="halo"></div><div class="gold-sweep"></div>
           <div class="cork"></div><div class="lip"></div><div class="neck"></div><div class="rope"></div>
@@ -381,6 +558,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
             <div class="hearts" id="hearts-mom"></div>
             <div class="shine"></div><div class="shine2"></div><div class="rim"></div>
           </div>
+          <div class="champ-stars" aria-hidden="true"><i>✦</i><i>★</i><i>✧</i><i>✦</i><i>★</i><i>✧</i><i>✦</i><i>★</i><i>✧</i><i>✦</i></div>
         </div>
       </div>
     </div>
@@ -392,14 +570,26 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
         <button data-who="mom"><span class="av">👩</span>妈妈</button>
       </div>
       <div class="line">
-        <input id="f-text" maxlength="140">
-        <button class="btn" id="btn-throw">投</button>
+        <input id="f-text" maxlength="140" autocomplete="off" aria-label="夸夸内容">
+        <button class="btn" id="btn-throw" aria-label="投入选中的瓶子">投</button>
       </div>
     </div>
-    <div class="links"><button class="listbtn" id="btn-list">记录</button>
+    <div class="links"><button class="listbtn" id="btn-list">月度记录</button>
+      <button id="btn-celebrate" aria-label="播放月度庆典特效">庆典</button>
       <button id="btn-recall">回忆</button><button id="btn-mute">♪</button><button id="btn-reset">刷新</button></div>
     <div class="list-panel" id="list-panel" style="display:none">
-      <div class="list-scroll"><table><thead><tr><th>#</th><th>投</th><th>瓶</th><th>内容</th><th>分类</th><th>时间</th><th></th></tr></thead>
+      <div class="rec-head">
+        <h4>月度记录</h4><span class="small" id="rec-count"></span>
+      </div>
+      <div class="rec-filters">
+        <label>月份 <select id="f-month" aria-label="按月份筛选"></select></label>
+        <label>投 <select id="f-from" aria-label="按投递人筛选"><option value="">全部</option><option value="dad">爸爸</option><option value="baby">宝宝</option><option value="mom">妈妈</option></select></label>
+        <label>瓶 <select id="f-to" aria-label="按瓶子筛选"><option value="">全部</option><option value="dad">爸爸</option><option value="baby">宝宝</option><option value="mom">妈妈</option></select></label>
+      </div>
+      <div class="month-chips" id="month-chips"></div>
+      <div class="rec-summary"><span id="month-summary"></span>
+        <button id="btn-month-celebrate" hidden>✦ 重温该月庆典</button></div>
+      <div class="list-scroll"><table><thead><tr><th>#</th><th>投</th><th>瓶</th><th>内容</th><th>时间</th><th></th></tr></thead>
         <tbody id="list-body"></tbody></table></div>
     </div>
     <div class="recall" id="recall-box" style="display:none"><span id="recall-text"></span><b id="recall-meta"></b></div>
@@ -407,72 +597,203 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     <div class="stats-grid" id="stats-grid"></div>
   </div>
 <div class="toast" id="toast"></div>
+<div class="celebrate" id="celebrate" aria-hidden="true">
+  <canvas id="fx-canvas"></canvas>
+  <div class="celebrate-card">
+    <div class="celebrate-kicker" id="cel-kicker"></div>
+    <div class="celebrate-title" id="cel-title"></div>
+    <div class="celebrate-sub" id="cel-sub"></div>
+    <div class="celebrate-row" id="cel-pills"></div>
+    <div class="celebrate-champs" id="cel-champs"></div>
+    <div class="celebrate-actions">
+      <button id="cel-replay">再看一次</button>
+      <button id="cel-close" class="ghost">收下这份温暖</button>
+    </div>
+  </div>
+</div>
+<div class="mem-layer" id="mem-layer" aria-hidden="true">
+  <div class="mem-bar" role="toolbar" aria-label="回忆控制">
+    <span class="mem-tip">点爱心看纸条，再点收回</span>
+    <button type="button" id="mem-shuffle" aria-label="换另外十条回忆">换一批</button>
+    <button type="button" id="mem-close" aria-label="收起回忆">收起 ✕</button>
+  </div>
+</div>
 <script>
-/* ===== 交互原型 v1.4：零提示文案 · 精简显示 ===== */
+/* ===== 交互 v1.8：按月清空 · 50 颗满瓶 · 月度记录筛选 · 月末庆典 · 回忆爱心 ===== */
 (function(){
-  var KEY='kuakua_token', GOLD=30, ANIM=2800;
+  var KEY='kuakua_token', PREF='kuakua_prefs', GOLD=50, ANIM=2800;
   var NAME={dad:'爸爸',mom:'妈妈',baby:'宝宝'};
   var TARGET={dad:'爸爸的宝瓶',mom:'妈妈的宝瓶',baby:'宝宝的宝瓶'};
   var COLORS=['#ff7a90','#ffb443','#57c7b0','#7aa8f5','#c58cf0','#ff8f5e','#63c8e8','#f5d15c'];
-  var state={notes:[],target:null,who:'dad',mute:false};
-  var editIdx=-1, listOpen=false, AC=null;
-  var TOKEN=new URLSearchParams(location.search).get('t')||localStorage.getItem(KEY)||'';
-  if(TOKEN)localStorage.setItem(KEY,TOKEN);
+  var MEMBER_COLOR={dad:'#7ac6df',baby:'#ffd05c',mom:'#ff96a8'};
+  var state={notes:[],archive:[],stats:null,months:[],target:null,who:'dad',mute:false,
+    filters:{month:'all',from:'',to:''},archiveStats:null,archiveLoading:false};
+  var editIdx=-1, listOpen=false, AC=null, sending=false, listBusy=false, archiveReq=0;
+  var celebrating=false, celStats=null, closeTimer=null, autoCelMonth='', lastDateKey='';
+  var MEM_N=10, memPool=null, memLoading=false, memOpen=false, memEntries=[], memPrevIds={}, memHs=58, memZ=0;
+
+  try{
+    var pref=JSON.parse(localStorage.getItem(PREF)||'{}');
+    if(pref&&NAME[pref.who])state.who=pref.who;
+    if(pref&&TARGET[pref.target])state.target=pref.target;
+    if(pref&&typeof pref.mute==='boolean')state.mute=pref.mute;
+  }catch(e){}
+  var qsToken=null, storedToken='';
+  try{qsToken=new URLSearchParams(location.search).get('t')}catch(e){}
+  try{storedToken=localStorage.getItem(KEY)||''}catch(e){}
+  var TOKEN=qsToken||storedToken||'';
+  if(TOKEN){try{localStorage.setItem(KEY,TOKEN)}catch(e){}}
+  /* 令牌不长期留在地址栏，避免被历史记录/截图/分享带出去 */
+  if(qsToken){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+
   function api(method,url,data){
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},12000):null;
+    function clear(){if(timer){clearTimeout(timer);timer=null}}
     return fetch(url,{method:method,headers:{'Content-Type':'application/json','X-Family-Token':TOKEN},
-      body:data?JSON.stringify(data):undefined}).then(function(r){
+      body:data?JSON.stringify(data):undefined,signal:ctrl?ctrl.signal:undefined}).then(function(r){
+        clear();
         if(!r.ok){console.error('[kuakua]',method,url,'HTTP '+r.status);return null}
         return r.json().catch(function(e){console.error('[kuakua]',url,'JSON解析失败',e);return null});
-      }).catch(function(e){console.error('[kuakua]',method,url,'网络错误',e);return null});
+      }).catch(function(e){clear();console.error('[kuakua]',method,url,'网络错误',e);return null});
   }
   function toLocal(n){return {id:n.id,seq:n.seq,from:n.from,to:n.to,text:n.content,
-    tag:n.tag||'暖心',t:n.createdLocal||new Date(n.createdAt).toISOString()}}
-  function load(){return api('GET','/api/notes').then(function(r){if(!r)return;
-    state.notes=r.notes.slice().sort(function(a,b){return a.createdAt-b.createdAt}).map(toLocal);render()})}
+    tag:n.tag||'暖心',t:n.createdLocal||new Date(n.createdAt).toISOString(),ms:Number(n.createdAt)||0}}
+  function compareNotes(a,b){return (a.ms-b.ms)||((a.seq||0)-(b.seq||0))||String(a.id).localeCompare(String(b.id))}
+  function sortNotes(arr){arr.sort(compareNotes)}
   function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  /* 幂等键：不依赖 crypto.randomUUID（非 HTTPS 上下文下不可用） */
-  function cid(){return 'c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6)}
-  function save(){}
+  function pad(n){return String(n).padStart(2,'0')}
+  function monthLabel(m){var p=String(m||'').split('-');return p.length===2?(p[0]+'年'+Number(p[1])+'月'):String(m||'')}
+  function monthShort(m){var p=String(m||'').split('-');return p.length===2?(p[0]+'.'+p[1]):String(m||'')}
+  function bjDateKey(){var d=new Date(Date.now()+8*3600000);return d.toISOString().slice(0,10)}
+  function findMonth(m){for(var i=0;i<state.months.length;i++)if(state.months[i].month===m)return state.months[i];return null}
+  function findNote(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return i;return -1}
+
+  /* 拉取一页或多页记录，支持 month/from/to 筛选 */
+  function fetchNotes(query){
+    var all=[], seen={}, pages=0, last=null;
+    function page(before){
+      var parts=['limit=500'];
+      if(query)parts.push(query);
+      if(before)parts.push('before='+encodeURIComponent(before));
+      return api('GET','/api/notes?'+parts.join('&')).then(function(r){
+        if(!r)return null;
+        last=r;
+        var list=r.notes||[], added=0;
+        for(var i=0;i<list.length;i++){
+          var n=list[i];
+          if(n&&n.id&&!seen[n.id]){seen[n.id]=1;all.push(n);added++}
+        }
+        var oldest=list[list.length-1];
+        if(list.length===500&&added>0&&oldest&&oldest.createdAt&&++pages<20)
+          return page(oldest.createdAt);
+        return r;
+      });
+    }
+    return page(0).then(function(r){
+      if(!r)return null;
+      return {notes:all,stats:last.stats||null,months:(last.months&&last.months.length!==undefined)?last.months:[]};
+    });
+  }
+
+  function loadCurrent(){
+    return fetchNotes('month=current').then(function(res){
+      if(!res){toast(!TOKEN?'缺少访问令牌，请用带令牌的完整链接打开':'加载失败，请稍后重试');return null}
+      memPool=null;
+      state.notes=res.notes.map(toLocal); sortNotes(state.notes);
+      if(res.stats)state.stats=res.stats;
+      if(res.months)state.months=res.months;
+      render();
+      if(listOpen)loadArchive();
+      maybeAutoCelebrate();
+      return res;
+    });
+  }
+
+  function archiveQuery(){
+    var f=state.filters,p=[];
+    if(f.month&&f.month!=='all')p.push('month='+encodeURIComponent(f.month));
+    if(f.from)p.push('from='+encodeURIComponent(f.from));
+    if(f.to)p.push('to='+encodeURIComponent(f.to));
+    return p.join('&');
+  }
+  function loadArchive(){
+    if(!TOKEN){state.archive=[];state.archiveLoading=false;renderList();return Promise.resolve()}
+    var req=++archiveReq;
+    state.archiveLoading=true; renderList();
+    return fetchNotes(archiveQuery()).then(function(res){
+      if(req!==archiveReq)return;
+      state.archiveLoading=false;
+      if(!res){toast('记录加载失败，请重试');state.archive=[];renderList();return}
+      state.archive=res.notes.map(toLocal); sortNotes(state.archive);
+      if(res.months)state.months=res.months;
+      state.archiveStats=res.stats||null;
+      renderList();
+    });
+  }
+
+  /* ---- 偏好与音效 ---- */
+  function save(){try{localStorage.setItem(PREF,JSON.stringify({who:state.who,target:state.target,mute:state.mute}))}catch(e){}}
   function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
     clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2600)}
-  function z(n){return String(n).padStart(2,'0')}
-  /* 时间统一按 +08:00 显示与计算（与后端 dayKey / createdLocal 口径一致，不受浏览器时区影响） */
-  function bjPart(iso){var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-    return m?{y:m[1],mo:m[2],d:m[3],h:m[4],mi:m[5]}:null}
-  function stamp(iso){var p=bjPart(iso);if(p)return p.y+'.'+p.mo+'.'+p.d+' '+p.h+':'+p.mi;
-    var d=new Date(iso);return d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
-  function dayKey(iso){var p=bjPart(iso);if(p)return p.y+'-'+p.mo+'-'+p.d;
-    var d=new Date(iso);return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
-  function timeInput(iso){var p=bjPart(iso);return p?(p.y+'-'+p.mo+'-'+p.d+'T'+p.h+':'+p.mi):''}
   function reduceMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-  /* 特效音乐：Web Audio 实时合成，无音频文件、无外链 */
+  function getAC(){
+    var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    if(!AC)AC=new C();
+    if(AC.state==='suspended'){try{var p=AC.resume();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+    return AC;
+  }
   function playChime(){
     if(state.mute)return;
     try{
-      var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-      if(!AC)AC=new C();
-      if(AC.state==='suspended')AC.resume();
-      var t0=AC.currentTime;
+      var ac=getAC();if(!ac)return;
+      var t0=ac.currentTime;
       [523.25,659.25,783.99,1046.5,1318.5].forEach(function(f,i){
-        var o=AC.createOscillator(),g=AC.createGain();
+        var o=ac.createOscillator(),g=ac.createGain();
         o.type=i%2?'sine':'triangle';o.frequency.value=f;
         var t=t0+i*.2;
         g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.025);
         g.gain.exponentialRampToValueAtTime(.0008,t+1.1);
-        o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.15);
+        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.15);
       });
       [1568,2093,2637].forEach(function(f,i){
-        var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+        var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
         var t=t0+1.2+i*.13;
         g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.032,t+.01);
         g.gain.exponentialRampToValueAtTime(.0006,t+.6);
-        o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.65);
+        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.65);
       });
     }catch(e){}
   }
+  function playCelebrationTune(){
+    if(state.mute)return;
+    try{
+      var ac=getAC();if(!ac)return;
+      var t0=ac.currentTime+.05;
+      function tone(f,t,dur,vol,type){
+        var o=ac.createOscillator(),g=ac.createGain();
+        o.type=type||'triangle';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.025);
+        g.gain.exponentialRampToValueAtTime(.0006,t+dur);
+        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.05);
+      }
+      [[523.25,0,.7,.055],[659.25,.14,.7,.05],[783.99,.28,.8,.055],[1046.5,.44,1.1,.06],
+       [1318.5,.66,.9,.045],[1046.5,.86,.8,.04],[1318.5,1.04,.9,.045],[1567.98,1.24,1.4,.045]]
+        .forEach(function(n){tone(n[0],t0+n[1],n[2],n[3],'triangle')});
+      [[261.63,0,2.4,.025],[392,0,2.4,.02]].forEach(function(n){tone(n[0],t0+n[1],n[2],n[3],'sine')});
+    }catch(e){}
+  }
+
+  /* ---- 时间显示 ---- */
+  function bjPart(iso){var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m?{y:m[1],mo:m[2],d:m[3],h:m[4],mi:m[5]}:null}
+  function stamp(iso){var p=bjPart(iso);if(p)return p.y+'.'+p.mo+'.'+p.d+' '+p.h+':'+p.mi;
+    var d=new Date(iso);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+  function timeInput(iso){var p=bjPart(iso);return p?(p.y+'-'+p.mo+'-'+p.d+'T'+p.h+':'+p.mi):''}
+  function cid(){return 'c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6)}
+
   function setWho(k){state.who=k;save();
     document.querySelectorAll('#who button').forEach(function(b){b.classList.toggle('on',b.dataset.who===k)})}
-  /* 再点同一个瓶子 = 取消放大，展示所有瓶子 */
   function setTarget(k){
     state.target=(state.target===k)?null:k;save();
     syncBottles();
@@ -489,55 +810,102 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     document.getElementById('recall-text').textContent='「'+n.text+'」';
     document.getElementById('recall-meta').textContent=NAME[n.from]+' → '+NAME[n.to]+' · '+stamp(n.t);
     var box=document.getElementById('recall-box');box.style.display='block';
-    if(!reduceMotion())box.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:380});
+    if(!reduceMotion()&&typeof box.animate==='function')
+      box.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:380});
   }
-  /* ---- 四项自动计数 ---- */
-  function countBy(field,filter){
-    var o={dad:0,baby:0,mom:0};
-    state.notes.forEach(function(n){if(!filter||filter(n))o[n[field]]++});
-    return o;
-  }
-  function streak(){
-    var days={};state.notes.forEach(function(n){days[dayKey(n.t)]=1});
-    if(!Object.keys(days).length)return 0;
-    var d=new Date();d.setHours(0,0,0,0);
-    var f=function(x){return x.getFullYear()+'-'+z(x.getMonth()+1)+'-'+z(x.getDate())};
-    if(!days[f(d)])d.setDate(d.getDate()-1);
-    var c=0;while(days[f(d)]){c++;d.setDate(d.getDate()-1)}return c;
-  }
+
+  /* ---- 统计卡（全部使用服务端按月统计） ---- */
   function renderStats(){
-    var recv=countBy('to'),sent=countBy('from'),N=state.notes.length;
-    var mon=dayKey(new Date().toISOString()).slice(0,7);
-    var mrecv=countBy('to',function(n){return dayKey(n.t).slice(0,7)===mon});
-    var top=Math.max(mrecv.dad,mrecv.baby,mrecv.mom);
-    var winners=['dad','baby','mom'].filter(function(k){return mrecv[k]===top});
-    var champ=top?(winners.map(function(k){return NAME[k]}).join('、')+(winners.length>1?' 并列':'')+' ✦'):'—';
-    document.getElementById('demo-stats').innerHTML='<span>'+N+'</span>'+
-      (state.notes.length?'<span>'+stamp(state.notes[N-1].t)+'</span>':'');
+    var s=state.stats;
+    if(!s){
+      var r={dad:0,baby:0,mom:0},se={dad:0,baby:0,mom:0};
+      s={total:0,recv:r,sent:se,streak:0,month:'',champion:[],championIds:[],championCount:0,bottles:{},goldThreshold:GOLD};
+    }
+    var recv=s.recv||{},sent=s.sent||{};
+    var names=(s.champion||[]).map(function(x){return esc(x)});
+    var champ=names.length?names.join('、')+(names.length>1?' 并列':'')+' ✦':'—';
+    var last=state.notes.length?state.notes[state.notes.length-1]:null;
+    var badge=document.getElementById('month-badge');
+    badge.textContent=s.month?(monthLabel(s.month)+(s.isLastDay?' · 月末庆典':' · 本月')):'';
+    document.getElementById('demo-stats').innerHTML=
+      (s.month?'<span>'+monthLabel(s.month)+'</span>':'')+
+      '<span>本月 '+Number(s.total||0)+' 颗</span>'+
+      (last?'<span>'+stamp(last.t)+'</span>':'');
     document.getElementById('stats-grid').innerHTML=
-      '<div class="stat-card"><div class="t">收到</div><div class="v">'+N+'</div>'+
-        '<div class="d">'+recv.dad+' · '+recv.baby+' · '+recv.mom+'</div></div>'+
-      '<div class="stat-card"><div class="t">发出</div><div class="v">'+N+'</div>'+
-        '<div class="d">'+sent.dad+' · '+sent.baby+' · '+sent.mom+'</div></div>'+
-      '<div class="stat-card"><div class="t">连续</div><div class="v">'+streak()+'</div>'+
-        '<div class="d">'+mon+'</div></div>'+
+      '<div class="stat-card"><div class="t">收到</div><div class="v">'+Number(s.total||0)+'</div>'+
+        '<div class="d">'+(recv.dad||0)+' · '+(recv.baby||0)+' · '+(recv.mom||0)+'</div></div>'+
+      '<div class="stat-card"><div class="t">发出</div><div class="v">'+Number(s.total||0)+'</div>'+
+        '<div class="d">'+(sent.dad||0)+' · '+(sent.baby||0)+' · '+(sent.mom||0)+'</div></div>'+
+      '<div class="stat-card"><div class="t">连续</div><div class="v">'+Number(s.streak||0)+'</div>'+
+        '<div class="d">全家人一起坚持</div></div>'+
       '<div class="stat-card"><div class="t">本月冠军</div><div class="v">'+champ+'</div>'+
-        '<div class="d">'+top+'</div></div>';
+        '<div class="d">'+Number(s.championCount||0)+' 颗</div></div>';
   }
+
+  /* 把爱心自下而上堆进瓶子：颗数越多单颗越小，50 颗刚好装满；返回每颗的坐标与尺寸 */
+  function heartSlots(n,W,H){
+    n=Math.max(0,Math.min(50,n|0));
+    if(!n)return{slots:[],size:0};
+    var padX=3,padY=3,cap=40,best=null,c,r,sy;
+    for(c=4;c<=10;c++){
+      r=Math.ceil(n/c);
+      sy=Math.min(cap,(W-2*padX)/c,(H-2*padY)/r);
+      if(!best||sy>best.s+.01)best={c:c,r:r,s:sy};
+    }
+    var cols=best.c,rows=best.r,s=best.s,hh=s*.95;
+    var step=rows>1?Math.min(s*1.05,(H-2*padY-hh)/(rows-1)):0;
+    var gap=Math.min(s*1.05,(W-2*padX-s)/(cols-1));
+    var counts=[],base=Math.floor(n/rows),rem=n%rows,ri,j;
+    for(ri=0;ri<rows;ri++)counts.push(base+(ri<rem?1:0));
+    var slots=[],idx=0;
+    for(ri=0;ri<rows;ri++){
+      var k=counts[ri],rowW=s+Math.max(0,k-1)*gap;
+      /* 隔行轻微错位减少呆板，像自然堆叠 */
+      var start=(W-rowW)/2+(ri%2?gap*.14:-gap*.07);
+      if(start<padX)start=padX;
+      if(start+rowW>W-padX)start=W-padX-rowW;
+      var y=H-padY-hh-ri*step;
+      for(j=0;j<k;j++){
+        var jx=(((idx*7)%5)-2)*Math.min(1.1,s*.035);
+        var jy=(((idx*5)%5)-2)*Math.min(.9,s*.03);
+        var x=start+j*gap+jx, yy=y+jy;
+        if(x<padX)x=padX;if(x>W-padX-s)x=W-padX-s;
+        if(yy<padY)yy=padY;if(yy>H-padY-hh)yy=H-padY-hh;
+        slots.push({x:x,y:yy});idx++;
+      }
+    }
+    return{slots:slots,size:s};
+  }
+
   function render(){
+    var st=state.stats||{};
+    var gold=Number(st.goldThreshold)||GOLD;
+    var champIds=st.championIds||[];
     ['dad','baby','mom'].forEach(function(k){
       var list=state.notes.filter(function(n){return n.to===k});
       var unit=document.querySelector('.bottle-unit[data-to="'+k+'"]');
-      document.getElementById('cnt-'+k).textContent=list.length;
-      unit.classList.toggle('golden',list.length>=GOLD);
+      var cnt=(st.recv&&typeof st.recv[k]==='number')?st.recv[k]:list.length;
+      var golden=(st.bottles&&st.bottles[k])?st.bottles[k]==='golden':cnt>=gold;
+      var champion=champIds.indexOf(k)>=0;
+      var cntEl=document.getElementById('cnt-'+k);
+      cntEl.innerHTML=champion?'<span class="crown" title="本月冠军" aria-label="本月冠军">♛</span>':'';
+      unit.setAttribute('aria-label',NAME[k]+'的瓶子：本月收到 '+cnt+' 颗爱心'+(champion?'，本月冠军':'')+'，点击选择');
+      unit.classList.toggle('golden',golden);
+      unit.classList.toggle('champion',champion);
       var box=document.getElementById('hearts-'+k);box.innerHTML='';
-      var show=list.slice(-24);
+      /* 瓶内只显示本月爱心（每月 1 号自动清空），按实际颗数摆放，最多装满 50 颗 */
+      var show=list.slice(-Math.min(list.length,gold));
+      var lay=heartSlots(show.length,box.clientWidth||158,box.clientHeight||210);
+      var hs=lay.size;
       show.forEach(function(n,i){
-        var col=i%4,row=Math.floor(i/4);
-        var x=4+col*37+((i*7)%6), y=172-row*32-((i*5)%7);
+        var pos=lay.slots[i];if(!pos)return;
         var d=document.createElement('div');d.className='heart';
-        d.style.left=x+'px';d.style.top=y+'px';
-        d.style.setProperty('--c',COLORS[(state.notes.indexOf(n)*3+k.length)%COLORS.length]);
+        d.dataset.id=n.id;
+        d.style.left=pos.x.toFixed(1)+'px';d.style.top=pos.y.toFixed(1)+'px';
+        d.style.width=hs.toFixed(1)+'px';d.style.height=(hs*.95).toFixed(1)+'px';
+        d.style.setProperty('--glow',Math.max(4,hs*.2).toFixed(1)+'px');
+        d.style.setProperty('--bob',(-Math.max(2.5,hs*.12)).toFixed(1)+'px');
+        d.style.setProperty('--c',COLORS[(i*3+k.length)%COLORS.length]);
         d.style.setProperty('--r',((i%5)-2)*6+'deg');
         d.style.animationDelay=(-(i*.37))+'s';
         d.title=n.text+' · '+stamp(n.t);
@@ -545,128 +913,660 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
         d.addEventListener('click',function(e){e.stopPropagation();showNote(n)});
         box.appendChild(d);
       });
-      if(list.length>24){var m=document.createElement('div');m.className='more-hearts';
-        m.textContent='+'+(list.length-24);box.appendChild(m)}
-      unit.querySelector('.base-glow').style.opacity=String(Math.min(.9,.3+list.length*.035));
+      unit.querySelector('.base-glow').style.opacity=String(Math.min(.9,.3+Number(cnt)*.022));
     });
     syncBottles();
     document.querySelectorAll('#who button').forEach(function(b){b.classList.toggle('on',b.dataset.who===state.who)});
     renderStats();
     if(listOpen)renderList();
   }
-  /* ---- 记录列表 ---- */
-  function opts(cur){return ['dad','baby','mom'].map(function(k){
-    return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+NAME[k]+'</option>'}).join('')}
+
+  /* ---- 月度记录：按月份 / 投 / 瓶筛选 ---- */
+  function renderFilters(){
+    var f=state.filters;
+    if(f.month!=='all'&&!findMonth(f.month))f.month='all';
+    var sel=document.getElementById('f-month');
+    var html='<option value="all">全部月份</option>';
+    state.months.forEach(function(m){
+      html+='<option value="'+m.month+'"'+(f.month===m.month?' selected':'')+'>'+monthLabel(m.month)+(m.isCurrentMonth?' · 本月':'')+'（'+m.total+' 条）</option>';
+    });
+    if(sel.innerHTML!==html)sel.innerHTML=html;
+    sel.value=f.month;
+    document.getElementById('f-from').value=f.from||'';
+    document.getElementById('f-to').value=f.to||'';
+    var sumAll=0;state.months.forEach(function(m){sumAll+=m.total});
+    var chips='<button class="month-chip'+(f.month==='all'?' on':'')+'" data-month="all"><b>全部月份</b><small>共 '+sumAll+' 条记录</small></button>';
+    state.months.forEach(function(m){
+      var champ=(m.champion||[]).join('、')||'—';
+      chips+='<button class="month-chip'+(f.month===m.month?' on':'')+'" data-month="'+m.month+'"><b>'+monthShort(m.month)+(m.isCurrentMonth?' · 本月':'')+'</b><small>'+m.total+' 条 · 冠军 '+esc(champ)+'</small></button>';
+    });
+    document.getElementById('month-chips').innerHTML=chips;
+    var summaryEl=document.getElementById('month-summary');
+    var celBtn=document.getElementById('btn-month-celebrate');
+    if(f.month!=='all'){
+      var cur=(state.archiveStats&&state.archiveStats.month===f.month)?state.archiveStats:findMonth(f.month);
+      if(cur){
+        var champs=(cur.champion||[]).join('、')||'—';
+        summaryEl.innerHTML='<b>'+monthLabel(f.month)+'</b> · 共 '+cur.total+' 颗 · 冠军 '+esc(champs)+(cur.championCount?'（'+cur.championCount+' 颗）':'');
+        celBtn.hidden=!cur.total;
+      }else{summaryEl.textContent='';celBtn.hidden=true}
+    }else{
+      summaryEl.textContent='筛选结果 '+state.archive.length+' 条'+(state.archiveLoading?' · 加载中…':'');
+      celBtn.hidden=true;
+    }
+  }
+
   function renderList(){
     var body=document.getElementById('list-body');
-    if(!state.notes.length){body.innerHTML='<tr><td colspan="7" style="text-align:center;color:#9a8b7c">—</td></tr>';return}
+    renderFilters();
+    var recCount=document.getElementById('rec-count');
+    recCount.textContent=state.archiveLoading?'加载中…':('共 '+state.archive.length+' 条');
+    if(state.archiveLoading){
+      body.innerHTML='<tr><td colspan="6" style="text-align:center;color:#9a8b7c">加载中…</td></tr>';return;
+    }
+    if(!state.archive.length){
+      body.innerHTML='<tr><td colspan="6" style="text-align:center;color:#9a8b7c">没有符合条件的记录</td></tr>';return;
+    }
     var rows=[];
-    for(var i=state.notes.length-1;i>=0;i--){
-      var n=state.notes[i];
+    for(var i=state.archive.length-1;i>=0;i--){
+      var n=state.archive[i];
       if(editIdx===i){
-        rows.push('<tr><td>第 '+(i+1)+' 条</td>'+
+        rows.push('<tr><td>第 '+(n.seq||i+1)+' 条</td>'+
           '<td><select class="ed-sel ed-from">'+opts(n.from)+'</select></td>'+
           '<td><select class="ed-sel ed-to">'+opts(n.to)+'</select></td>'+
           '<td><input class="ed-input ed-text" maxlength="140" value="'+esc(n.text)+'"></td>'+
-          '<td><input class="ed-input ed-tag" maxlength="20" value="'+esc(n.tag)+'"></td>'+
           '<td class="time-cell"><input type="datetime-local" class="ed-input ed-time" value="'+timeInput(n.t)+'"></td>'+
           '<td><div class="ed-actions"><button data-act="save">保存</button><button class="gh" data-act="cancel">取消</button></div></td></tr>');
       }else{
-        rows.push('<tr><td>第 '+(i+1)+' 条</td><td>'+NAME[n.from]+'</td><td>'+NAME[n.to]+'</td>'+
-          '<td>'+esc(n.text)+'</td><td>'+esc(n.tag)+'</td><td class="time-cell">'+stamp(n.t)+'</td>'+
+        rows.push('<tr><td>第 '+(n.seq||i+1)+' 条</td><td>'+NAME[n.from]+'</td><td>'+NAME[n.to]+'</td>'+
+          '<td>'+esc(n.text)+'</td><td class="time-cell">'+stamp(n.t)+'</td>'+
           '<td><button class="row-act" data-act="edit" data-i="'+i+'">编辑</button>'+
           '<button class="row-act del" data-act="del" data-i="'+i+'">删除</button></td></tr>');
       }
     }
     body.innerHTML=rows.join('');
   }
-  /* ---- 投瓶：2.8 秒长特效 + 音乐 ---- */
-  function throwNote(){
-    var to=state.target,text=document.getElementById('f-text').value.trim();
-    if(!to||!text){if(!to)document.getElementById('bottles').animate([{transform:'translateX(0)'},{transform:'translateX(5px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:260});else document.getElementById('f-text').focus();return}
-    var willGold=(state.notes.filter(function(n){return n.to===to}).length+1)===GOLD;
-    var unit=document.querySelector('.bottle-unit[data-to="'+to+'"]');
-    var bottle=unit.querySelector('.bottle'),input=document.getElementById('f-text');
-    var a=input.getBoundingClientRect(),b=unit.querySelector('.cork').getBoundingClientRect();
+  function opts(cur){return ['dad','baby','mom'].map(function(k){
+    return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+NAME[k]+'</option>'}).join('')}
+
+  /* ---- 投瓶 ---- */
+  function throwVisual(input,unit,text){
+    if(reduceMotion())return 0;
+    var bottle=unit.querySelector('.bottle'),cork=unit.querySelector('.cork');
+    if(!bottle||!cork)return 0;
+    var a=input.getBoundingClientRect(),b=cork.getBoundingClientRect();
     var sx=a.left+a.width/2,sy=a.top-10;
     var dx=(b.left+b.width/2)-sx,dy=(b.top+10)-sy;
-    /* 立刻发请求，与动画并行；不把落库绑在动画 onfinish 上，避免动画中断导致丢数据 */
-    var pending=api('POST','/api/notes',{clientId:cid(),from:state.who,to:to,content:text,device:'web'});
-    playChime();
-    var fly=null,trailTimer=null;
-    if(!reduceMotion()){
-      fly=document.createElement('div');fly.className='flying';fly.textContent=text;
-      fly.style.left=(sx-75)+'px';fly.style.top=sy+'px';document.body.appendChild(fly);
-      trailTimer=setInterval(function(){
-        if(!fly.isConnected)return;
-        var r=fly.getBoundingClientRect(),t=document.createElement('div');t.className='trail';
-        t.textContent=['★','✦','✧'][Math.floor(Math.random()*3)];
-        t.style.left=(r.left+r.width/2+(Math.random()*34-17))+'px';
-        t.style.top=(r.top+r.height/2)+'px';
-        document.body.appendChild(t);setTimeout(function(){t.remove()},950);
-      },95);
-    }
-    function finish(){
-      if(trailTimer)clearInterval(trailTimer);
-      if(fly)fly.remove();
-      input.value='';input.focus();
-      pending.then(function(r){if(!r||!r.note){toast('×');return}
-        state.notes.push(toLocal(r.note));render();toast('✓ '+r.seq)});
-      var justGold=willGold;
-      var hearts=document.querySelectorAll('#hearts-'+to+' .heart');
-      var heart=hearts[hearts.length-1];
-      if(!reduceMotion()){
-        bottle.classList.remove('flash');void bottle.offsetWidth;bottle.classList.add('flash');
-        if(heart)heart.animate([
+    var fly=document.createElement('div');fly.className='flying';fly.textContent=text;
+    fly.style.left=(sx-75)+'px';fly.style.top=sy+'px';
+    if(typeof fly.animate!=='function'){return 0}
+    document.body.appendChild(fly);
+    var trailTimer=setInterval(function(){
+      if(!fly.isConnected)return;
+      var r=fly.getBoundingClientRect(),t=document.createElement('div');t.className='trail';
+      t.textContent=['★','✦','✧'][Math.floor(Math.random()*3)];
+      t.style.left=(r.left+r.width/2+(Math.random()*34-17))+'px';
+      t.style.top=(r.top+r.height/2)+'px';
+      document.body.appendChild(t);setTimeout(function(){t.remove()},950);
+    },95);
+    try{
+      fly.animate([
+        {offset:0,   transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+        {offset:.09, transform:'translate('+(dx*.05)+'px,'+(dy*.05-48)+'px) rotate(-10deg) scale(.9)',opacity:1},
+        {offset:.28, transform:'translate('+(dx*.3)+'px,'+(dy*.3-112)+'px) rotate(22deg) scale(.78)',opacity:1},
+        {offset:.46, transform:'translate('+(dx*.58)+'px,'+(dy*.58-96)+'px) rotate(-18deg) scale(.72)',opacity:1},
+        {offset:.62, transform:'translate('+(dx*.88)+'px,'+(dy*.88-42)+'px) rotate(38deg) scale(.66)',opacity:1},
+        {offset:.76, transform:'translate('+(dx*1.04)+'px,'+(dy*.96)+'px) rotate(-30deg) scale(.6)',opacity:1},
+        {offset:.88, transform:'translate('+dx+'px,'+dy+'px) rotate(96deg) scale(.5)',opacity:.95},
+        {offset:1,   transform:'translate('+dx+'px,'+(dy+56)+'px) rotate(120deg) scale(.14)',opacity:0}
+      ],{duration:ANIM,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'});
+    }catch(e){}
+    setTimeout(function(){clearInterval(trailTimer);if(fly.parentNode)fly.parentNode.removeChild(fly)},ANIM+80);
+    return ANIM;
+  }
+  function animateHeart(to,id,justGold){
+    var unit=document.querySelector('.bottle-unit[data-to="'+to+'"]');
+    if(!unit||reduceMotion())return;
+    var bottle=unit.querySelector('.bottle');
+    if(bottle){bottle.classList.remove('flash');void bottle.offsetWidth;bottle.classList.add('flash')}
+    var heart=null, hs=document.querySelectorAll('#hearts-'+to+' .heart');
+    for(var i=0;i<hs.length;i++){if(hs[i].dataset.id===id){heart=hs[i];break}}
+    if(heart&&typeof heart.animate==='function'){
+      try{
+        heart.animate([
           {translate:'0 -230px',scale:.18,opacity:0},
           {offset:.55,translate:'0 14px',scale:1.35,opacity:1},
           {offset:.8,translate:'0 -8px',scale:.94,opacity:1},
           {translate:'0 0',scale:1,opacity:1}
         ],{duration:1150,easing:'cubic-bezier(.22,.9,.3,1.15)'});
-        var n=justGold?36:22;
-        for(var i=0;i<n;i++){
-          var sp=document.createElement('div');sp.className='spark';
-          sp.style.background=justGold?(i%3?'#ffe6a0':'#fff6d8'):COLORS[i%COLORS.length];
-          sp.style.width=sp.style.height=(5+Math.random()*6)+'px';
-          sp.style.left=(b.left+b.width/2-4+(Math.random()*120-60))+'px';
-          sp.style.top=(b.top+10+Math.random()*110)+'px';
-          sp.style.animationDelay=(Math.random()*.55)+'s';
-          document.body.appendChild(sp);
-          (function(el){setTimeout(function(){el.remove()},2000)})(sp);
-        }
-      }
-
+      }catch(e){}
     }
-    if(reduceMotion()||!fly){setTimeout(finish,150);return}
-    fly.animate([
-      {offset:0,   transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
-      {offset:.09, transform:'translate('+(dx*.05)+'px,'+(dy*.05-48)+'px) rotate(-10deg) scale(.9)',opacity:1},
-      {offset:.28, transform:'translate('+(dx*.3)+'px,'+(dy*.3-112)+'px) rotate(22deg) scale(.78)',opacity:1},
-      {offset:.46, transform:'translate('+(dx*.58)+'px,'+(dy*.58-96)+'px) rotate(-18deg) scale(.72)',opacity:1},
-      {offset:.62, transform:'translate('+(dx*.88)+'px,'+(dy*.88-42)+'px) rotate(38deg) scale(.66)',opacity:1},
-      {offset:.76, transform:'translate('+(dx*1.04)+'px,'+(dy*.96)+'px) rotate(-30deg) scale(.6)',opacity:1},
-      {offset:.88, transform:'translate('+dx+'px,'+dy+'px) rotate(96deg) scale(.5)',opacity:.95},
-      {offset:1,   transform:'translate('+dx+'px,'+(dy+56)+'px) rotate(120deg) scale(.14)',opacity:0}
-    ],{duration:ANIM,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'}).onfinish=finish;
+    var cork=unit.querySelector('.cork');if(!cork)return;
+    var b=cork.getBoundingClientRect();
+    var n=justGold?36:22;
+    for(var j=0;j<n;j++){
+      var sp=document.createElement('div');sp.className='spark';
+      sp.style.background=justGold?(j%3?'#ffe6a0':'#fff6d8'):COLORS[j%COLORS.length];
+      sp.style.width=sp.style.height=(5+Math.random()*6)+'px';
+      sp.style.left=(b.left+b.width/2-4+(Math.random()*120-60))+'px';
+      sp.style.top=(b.top+10+Math.random()*110)+'px';
+      sp.style.animationDelay=(Math.random()*.55)+'s';
+      document.body.appendChild(sp);
+      (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},2000)})(sp);
+    }
   }
+  function throwNote(){
+    var input=document.getElementById('f-text'),btn=document.getElementById('btn-throw');
+    var to=state.target,text=input.value.trim();
+    if(!to){
+      var bs=document.getElementById('bottles');
+      if(bs&&bs.animate&&!reduceMotion())bs.animate(
+        [{transform:'translateX(0)'},{transform:'translateX(5px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:260});
+      toast('先点选一个瓶子');input.focus();return;
+    }
+    if(!text){input.focus();return}
+    if(sending)return;
+    var unit=document.querySelector('.bottle-unit[data-to="'+to+'"]');
+    var wasGolden=unit.classList.contains('golden');
+    sending=true;btn.disabled=true;input.readOnly=true;
+    var pending=api('POST','/api/notes',{clientId:cid(),from:state.who,to:to,content:text,device:'web'});
+    playChime();
+    var duration=throwVisual(input,unit,text);
+    var animDone=new Promise(function(resolve){setTimeout(resolve,duration)});
+    pending.then(function(r){
+      if(!r||!r.note){
+        sending=false;btn.disabled=false;input.readOnly=false;
+        toast('投递失败，请重试');input.focus();return;
+      }
+      animDone.then(function(){
+        sending=false;btn.disabled=false;input.readOnly=false;
+        input.value='';input.focus();
+        memPool=null;
+        if(r.stats)state.stats=r.stats;
+        if(r.months)state.months=r.months;
+        var note=toLocal(r.note),idx=findNote(state.notes,note.id);
+        if(idx>=0)state.notes[idx]=note;else state.notes.push(note);
+        sortNotes(state.notes);render();
+        var nowGolden=unit.classList.contains('golden');
+        animateHeart(to,note.id,!wasGolden&&nowGolden);
+        toast('✓ '+r.seq);
+        if(listOpen)loadArchive();
+      });
+    });
+  }
+
+  /* ===== 月末庆典：瓶内星光 + 冠军爱心烟花 + 礼花 ===== */
+  var fx={canvas:null,ctx:null,raf:0,running:false,w:0,h:0,dpr:1,last:0,parts:[],rockets:[],timers:[]};
+  var PALETTE=['#ffd76a','#ffe6a0','#ff9fb5','#ffb443','#8fdcff','#c9a6ff','#9ff0c8','#ffffff'];
+  var HEART_PTS=(function(){
+    var pts=[];
+    for(var i=0;i<40;i++){
+      var t=i/40*Math.PI*2;
+      var x=16*Math.pow(Math.sin(t),3);
+      var y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+      pts.push({x:x/17,y:-y/17});
+    }
+    return pts;
+  })();
+  function initFx(){
+    if(fx.canvas)return;
+    fx.canvas=document.getElementById('fx-canvas');
+    fx.ctx=fx.canvas&&fx.canvas.getContext?fx.canvas.getContext('2d'):null;
+  }
+  function fxResize(){
+    initFx();if(!fx.canvas)return;
+    fx.dpr=Math.min(2,window.devicePixelRatio||1);
+    fx.w=window.innerWidth;fx.h=window.innerHeight;
+    fx.canvas.width=Math.floor(fx.w*fx.dpr);fx.canvas.height=Math.floor(fx.h*fx.dpr);
+    if(fx.ctx)fx.ctx.setTransform(fx.dpr,0,0,fx.dpr,0,0);
+  }
+  function stopFx(){
+    fx.running=false;
+    if(fx.raf){cancelAnimationFrame(fx.raf);fx.raf=0}
+    fx.timers.forEach(function(t){clearTimeout(t)});fx.timers=[];
+    fx.parts=[];fx.rockets=[];
+    if(fx.ctx)fx.ctx.clearRect(0,0,fx.w,fx.h);
+  }
+  function confettiWave(count){
+    for(var i=0;i<count;i++){
+      fx.parts.push({
+        shape:'confetti',x:Math.random()*fx.w,y:-20-Math.random()*fx.h*.35,
+        vx:(Math.random()-.5)*1.6,vy:1.1+Math.random()*1.7,g:0.012,drag:0.998,
+        rot:Math.random()*6.28,vr:(Math.random()-.5)*.16,seed:Math.random()*100,
+        size:4+Math.random()*5,life:0,maxLife:260+Math.random()*150,
+        color:PALETTE[Math.floor(Math.random()*PALETTE.length)]
+      });
+    }
+  }
+  function burst(x,y,color,heart){
+    var i,p;
+    if(heart){
+      for(i=0;i<HEART_PTS.length;i++){
+        p=HEART_PTS[i];
+        var sp=4.2+Math.random()*1.3;
+        fx.parts.push({shape:'spark',x:x,y:y,vx:p.x*sp,vy:p.y*sp,g:0,drag:.958,
+          size:2.3+Math.random()*1.1,life:0,maxLife:62+Math.random()*16,
+          color:i%4===0?'#fff5d0':color});
+      }
+    }else{
+      var n=44+Math.floor(Math.random()*14);
+      for(i=0;i<n;i++){
+        var a=Math.random()*Math.PI*2,sp2=1.3+Math.random()*3.8;
+        fx.parts.push({shape:'spark',x:x,y:y,vx:Math.cos(a)*sp2,vy:Math.sin(a)*sp2,g:.026,drag:.962,
+          size:1.8+Math.random()*2,life:0,maxLife:48+Math.random()*34,
+          color:i%5===0?'#fff5d0':color});
+      }
+    }
+    fx.parts.push({shape:'ring',x:x,y:y,life:0,maxLife:24,size:5,color:color});
+  }
+  function scheduleFireworks(champIds){
+    var delay=520, rounds=17;
+    for(var i=0;i<rounds;i++){
+      (function(idx,when){
+        fx.timers.push(setTimeout(function(){
+          if(!fx.running)return;
+          var id=champIds[idx%champIds.length];
+          var cork=document.querySelector('.bottle-unit[data-to="'+id+'"] .cork');
+          var r=cork?cork.getBoundingClientRect():{left:fx.w/2-30,top:Math.max(120,fx.h*.25),width:60,height:38};
+          var tx=r.left+r.width/2+(Math.random()*160-80);
+          var ty=Math.max(76,r.top-80-Math.random()*Math.min(160,fx.h*.18));
+          tx=Math.max(54,Math.min(fx.w-54,tx));
+          ty=Math.max(70,Math.min(fx.h*.58,ty));
+          var color=idx%3===0?(MEMBER_COLOR[id]||'#ffd76a'):PALETTE[Math.floor(Math.random()*PALETTE.length)];
+          fx.rockets.push({
+            sx:tx+(Math.random()*180-90),tx:tx,ty:ty,x:fx.w/2,y:fx.h+12,
+            speed:10.5+Math.random()*3.2,color:color,heart:idx%5===0
+          });
+        },when));
+      })(i,delay);
+      delay+=240+Math.random()*240;
+    }
+  }
+  function fxLoop(now){
+    if(!fx.running||!fx.ctx)return;
+    var dt=fx.last?Math.min(2.5,(now-fx.last)/16.667):1;fx.last=now;
+    var ctx=fx.ctx,w=fx.w,h=fx.h,i,p;
+    for(i=fx.rockets.length-1;i>=0;i--){
+      var r=fx.rockets[i];
+      r.y-=r.speed*dt;
+      var prog=(h+12-r.y)/(h+12-r.ty);
+      prog=Math.max(0,Math.min(1,prog));
+      r.x=r.sx+(r.tx-r.sx)*prog;
+      if(Math.random()<.82){
+        fx.parts.push({shape:'spark',x:r.x+(Math.random()*4-2),y:r.y+Math.random()*7,
+          vx:(Math.random()-.5)*.45,vy:.35+Math.random()*.55,g:.008,drag:.98,
+          size:1.1+Math.random()*1.5,life:0,maxLife:16+Math.random()*14,color:r.color});
+      }
+      if(r.y<=r.ty){burst(r.x,r.y,r.color,r.heart);fx.rockets.splice(i,1)}
+    }
+    for(i=fx.parts.length-1;i>=0;i--){
+      p=fx.parts[i];
+      p.life+=dt;
+      if(p.life>=p.maxLife||(p.shape==='confetti'&&p.y>h+40)){fx.parts.splice(i,1);continue}
+      if(p.shape==='ring')continue;
+      p.vy+=(p.g||0)*dt;
+      var dg=p.drag==null?1:p.drag;
+      p.vx*=Math.pow(dg,dt);p.vy*=Math.pow(dg,dt);
+      if(p.shape==='confetti'){
+        p.vx+=Math.sin((p.life+p.seed)*.09)*.018*dt;
+        p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=(p.vr||0)*dt;
+      }else{
+        p.x+=p.vx*dt;p.y+=p.vy*dt;
+      }
+    }
+    ctx.clearRect(0,0,w,h);
+    /* 礼花/彩带 */
+    ctx.globalCompositeOperation='source-over';
+    for(i=0;i<fx.parts.length;i++){
+      p=fx.parts[i];if(p.shape!=='confetti')continue;
+      var left=p.maxLife-p.life;
+      ctx.globalAlpha=Math.max(0,Math.min(1,left/24));
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot||0);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size*.8,p.size,p.size*1.7);
+      ctx.restore();
+    }
+    /* 星光/烟花（叠加发光） */
+    ctx.globalCompositeOperation='lighter';
+    for(i=0;i<fx.parts.length;i++){
+      p=fx.parts[i];if(p.shape==='confetti')continue;
+      var k=1-p.life/p.maxLife;
+      if(p.shape==='ring'){
+        ctx.globalAlpha=Math.max(0,k*.75);
+        ctx.strokeStyle=p.color;ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size+p.life*3.4,0,Math.PI*2);ctx.stroke();
+      }else{
+        ctx.globalAlpha=Math.max(0,k);
+        ctx.fillStyle=p.color;
+        ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.4,p.size*(.45+k*.65)),0,Math.PI*2);ctx.fill();
+      }
+    }
+    for(i=0;i<fx.rockets.length;i++){
+      var rk=fx.rockets[i];
+      ctx.globalAlpha=1;ctx.fillStyle=rk.color;
+      ctx.beginPath();ctx.arc(rk.x,rk.y,2.4,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    if(fx.parts.length||fx.rockets.length){
+      fx.raf=requestAnimationFrame(fxLoop);
+    }else{
+      fx.running=false;fx.raf=0;ctx.clearRect(0,0,w,h);
+    }
+  }
+  function startFx(st){
+    stopFx();initFx();
+    if(!fx.canvas||!fx.ctx||reduceMotion())return;
+    fxResize();
+    fx.running=true;fx.last=0;
+    var total=Number(st.total)||0;
+    var champs=(st.championIds||[]).slice();
+    confettiWave(total>0?64:34);
+    fx.timers.push(setTimeout(function(){if(fx.running)confettiWave(total>0?52:26)},900));
+    fx.timers.push(setTimeout(function(){if(fx.running)confettiWave(total>0?44:20)},2100));
+    if(total>0&&champs.length){
+      scheduleFireworks(champs);
+      /* 开场为冠军瓶先点亮一颗爱心烟花 */
+      fx.timers.push(setTimeout(function(){
+        if(!fx.running)return;
+        var id=champs[0];
+        var cork=document.querySelector('.bottle-unit[data-to="'+id+'"] .cork');
+        var r=cork?cork.getBoundingClientRect():{left:fx.w/2-30,top:fx.h*.25,width:60,height:38};
+        var x=Math.max(80,Math.min(fx.w-80,r.left+r.width/2));
+        var y=Math.max(86,r.top-110);
+        burst(x,y,MEMBER_COLOR[id]||'#ffd76a',true);
+      },420));
+    }else{
+      /* 空瓶月：温柔星光雨 */
+      fx.timers.push(setTimeout(function(){
+        if(!fx.running)return;
+        for(var i=0;i<26;i++){
+          fx.parts.push({shape:'spark',x:Math.random()*fx.w,y:Math.random()*fx.h*.5,
+            vx:(Math.random()-.5)*.25,vy:.3+Math.random()*.5,g:.002,drag:.995,
+            size:1.4+Math.random()*1.8,life:0,maxLife:90+Math.random()*80,color:'#ffe6a0'});
+        }
+      },300));
+    }
+    fx.raf=requestAnimationFrame(fxLoop);
+  }
+  function openCelebration(st,auto){
+    if(!st)return;
+    if(memOpen)closeMemory();
+    celStats=st;celebrating=true;
+    if(closeTimer){clearTimeout(closeTimer);closeTimer=null}
+    var month=st.month||(state.stats&&state.stats.month)||'';
+    var num=Number(String(month).split('-')[1])||'';
+    var total=Number(st.total)||0;
+    var recv=st.recv||{};
+    var champs=(st.champion||[]).slice();
+    var champIds=(st.championIds||[]).slice();
+    var top=Number(st.championCount)||Math.max(Number(recv.dad)||0,Number(recv.baby)||0,Number(recv.mom)||0);
+    var gold=Number(st.goldThreshold)||(state.stats&&state.stats.goldThreshold)||GOLD;
+    document.getElementById('cel-kicker').textContent=monthLabel(month)+' · 月度庆典';
+    document.getElementById('cel-title').textContent=
+      total>=gold?'瓶子被爱装满啦 ✦':total>0?('这个'+(num||'')+'月，暖暖发光 ✦'):'下个月，一起点亮瓶子';
+    document.getElementById('cel-sub').textContent=
+      total>0?('我们一起攒下了 '+total+' 颗夸夸，每一颗都是认真说出口的爱。')
+             :'这个月的瓶子还空着，新的一月，把想说的话投进来吧。';
+    var pills='';
+    ['dad','baby','mom'].forEach(function(id){
+      var isC=champIds.indexOf(id)>=0;
+      pills+='<span class="cel-pill'+(isC?' champ':'')+'">'+NAME[id]+' · <b>收到 '+(Number(recv[id])||0)+' 颗</b>'+(isC?' ✦':'')+'</span>';
+    });
+    document.getElementById('cel-pills').innerHTML=pills;
+    document.getElementById('cel-champs').textContent=
+      total>0?('本月冠军：'+(champs.join('、')||'—')+(champs.length>1?' 并列':'')+' ✦ · '+top+' 颗')
+             :'本月还没有冠军，下个月见 ✦';
+    var overlay=document.getElementById('celebrate');
+    overlay.classList.remove('out');overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+    overlay.dataset.auto=auto?'1':'0';
+    document.querySelector('.demo').classList.add('celebrating');
+    document.querySelectorAll('.bottle-unit').forEach(function(u){
+      u.classList.toggle('celebrate-champ',champIds.indexOf(u.dataset.to)>=0&&total>0);
+    });
+    startFx(st);
+    playCelebrationTune();
+  }
+  function closeCelebration(){
+    if(!celebrating)return;
+    celebrating=false;celStats=null;
+    stopFx();
+    var overlay=document.getElementById('celebrate');
+    overlay.classList.add('out');
+    document.querySelector('.demo').classList.remove('celebrating');
+    document.querySelectorAll('.bottle-unit').forEach(function(u){u.classList.remove('celebrate-champ')});
+    closeTimer=setTimeout(function(){
+      if(celebrating)return;
+      overlay.classList.remove('show','out');overlay.setAttribute('aria-hidden','true');
+      closeTimer=null;
+    },460);
+  }
+  function maybeAutoCelebrate(){
+    var s=state.stats;
+    if(!s||!s.isLastDay||!s.month)return;
+    if(autoCelMonth===s.month)return;
+    var key='kuakua_cel_'+s.month, done=false;
+    try{done=localStorage.getItem(key)==='1'}catch(e){}
+    if(done)return;
+    autoCelMonth=s.month;
+    try{localStorage.setItem(key,'1')}catch(e){}
+    setTimeout(function(){
+      if(state.stats&&state.stats.month===s.month&&state.stats.isLastDay&&!celebrating)
+        openCelebration(state.stats,true);
+    },1500);
+  }
+
+  /* ===== 回忆模式：随机十颗悬浮爱心，点开看纸条，再点收回 ===== */
+  function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function memViewport(){
+    var vw=window.innerWidth||document.documentElement.clientWidth||390;
+    var vh=window.innerHeight||document.documentElement.clientHeight||700;
+    var hs=memHs,side=vw<560?12:30,top=vw<560?72:76,bottom=vw<560?16:26;
+    return {vw:vw,vh:vh,hs:hs,l:side,r:Math.max(side,vw-side-hs),t:top,b:Math.max(top,vh-bottom-hs*.95)};
+  }
+  /* 最佳候选采样：先随机撒点，之后每次在若干候选中挑离已有爱心最远的，保证十颗分散不扎堆 */
+  function memPoints(n,area){
+    var pts=[],i,k,j;
+    for(i=0;i<n;i++){
+      var best=null,bestD=-1;
+      for(k=0;k<32;k++){
+        var p={x:area.l+Math.random()*(area.r-area.l),y:area.t+Math.random()*(area.b-area.t)};
+        if(!pts.length){best=p;break}
+        var md=1e18;
+        for(j=0;j<pts.length;j++){
+          var dx=p.x-pts[j].x,dy=(p.y-pts[j].y)*1.12,d=dx*dx+dy*dy;
+          if(d<md)md=d;
+        }
+        if(md>bestD){bestD=md;best=p}
+      }
+      pts.push(best);
+    }
+    return pts;
+  }
+  /* 优先挑选上一批没出现过的纸条，池子够大时新一批与上一批完全不重复 */
+  function memPickNotes(pool){
+    var fresh=[],old=[],i,n;
+    for(i=0;i<pool.length;i++){n=pool[i];if(!n||!n.id)continue;(memPrevIds[n.id]?old:fresh).push(n)}
+    shuffleArr(fresh);shuffleArr(old);
+    var out=fresh.concat(old).slice(0,MEM_N);
+    memPrevIds={};
+    for(i=0;i<out.length;i++)memPrevIds[out[i].id]=1;
+    return out;
+  }
+  function clearMemory(){
+    var layer=document.getElementById('mem-layer');
+    memEntries.forEach(function(e){
+      if(e.el.parentNode)e.el.parentNode.removeChild(e.el);
+      if(e.card.parentNode)e.card.parentNode.removeChild(e.card);
+    });
+    memEntries=[];
+  }
+  function positionMemCard(e){
+    var c=e.card;
+    if(!c.classList.contains('show'))return;
+    var vw=window.innerWidth||document.documentElement.clientWidth||390;
+    var vh=window.innerHeight||document.documentElement.clientHeight||700;
+    var r=e.el.getBoundingClientRect(),gap=12;
+    c.style.visibility='hidden';
+    var cw=c.offsetWidth,ch=c.offsetHeight;
+    var top=r.bottom+gap;
+    if(top+ch>vh-8){
+      var up=r.top-ch-gap;
+      top=up>=8?up:Math.max(8,Math.min(vh-ch-8,top));
+    }
+    if(top+ch>vh-8)top=Math.max(8,vh-ch-8);
+    if(top<8)top=8;
+    var left=r.left+r.width/2-cw/2;
+    if(left<8)left=8;
+    if(left+cw>vw-8)left=vw-cw-8;
+    if(left<8)left=8;
+    c.style.left=Math.round(left)+'px';c.style.top=Math.round(top)+'px';
+    c.style.visibility='';
+  }
+  function layoutMemory(){
+    if(!memEntries.length)return;
+    var vw=window.innerWidth||document.documentElement.clientWidth||390;
+    memHs=vw<560?46:58;
+    var area=memViewport();
+    memEntries.forEach(function(e){
+      var x=area.l+e.fx*(area.r-area.l),y=area.t+e.fy*(area.b-area.t);
+      e.el.style.left=Math.round(x)+'px';e.el.style.top=Math.round(y)+'px';
+      e.el.style.width=memHs+'px';e.el.style.height=Math.round(memHs*.95)+'px';
+      if(e.open)positionMemCard(e);
+    });
+  }
+  function toggleMem(i){
+    var e=memEntries[i];if(!e)return;
+    e.open=!e.open;
+    e.el.classList.toggle('open',e.open);
+    e.el.setAttribute('aria-expanded',e.open?'true':'false');
+    if(e.open){
+      e.card.classList.remove('show');void e.card.offsetWidth;
+      e.card.classList.add('show');
+      var z=30+((memZ++)%1000)*2;
+      e.el.style.zIndex=String(z);e.card.style.zIndex=String(z+1);
+      positionMemCard(e);
+    }else{
+      e.card.classList.remove('show');
+      e.el.style.zIndex='';
+    }
+  }
+  function triggerMemory(){
+    if(memLoading)return;
+    if(memPool!==null){renderMemoryBatch();return}
+    if(!TOKEN){toast('缺少访问令牌，请用带令牌的完整链接打开');return}
+    memLoading=true;
+    fetchNotes('month=all').then(function(res){
+      memLoading=false;
+      if(!res){toast('回忆加载失败，请稍后重试');return}
+      memPool=res.notes.map(toLocal);
+      if(!memPool.length){toast('还没有夸夸，先去投一颗爱心吧');return}
+      renderMemoryBatch();
+    });
+  }
+  function renderMemoryBatch(){
+    if(!memPool||!memPool.length){toast('还没有夸夸，先去投一颗爱心吧');return}
+    var layer=document.getElementById('mem-layer');
+    clearMemory();
+    var vw=window.innerWidth||document.documentElement.clientWidth||390;
+    memHs=vw<560?46:58;
+    var area=memViewport();
+    var notes=memPickNotes(memPool);
+    var pts=memPoints(notes.length,area);
+    var off=Math.floor(Math.random()*COLORS.length);
+    notes.forEach(function(note,i){
+      var fx=area.r>area.l?(pts[i].x-area.l)/(area.r-area.l):0;
+      var fy=area.b>area.t?(pts[i].y-area.t)/(area.b-area.t):0;
+      var col=COLORS[(i+off)%COLORS.length];
+      var el=document.createElement('div');
+      el.className='mem-heart';el.dataset.i=String(i);el.dataset.id=note.id;
+      el.setAttribute('role','button');el.setAttribute('tabindex','0');
+      el.setAttribute('aria-expanded','false');el.setAttribute('aria-controls','mem-card-'+i);
+      el.setAttribute('aria-label','回忆爱心 '+(i+1)+'，点击查看纸条');
+      el.style.setProperty('--c',col);
+      el.style.setProperty('--tilt',(((i*37)%15)-7)+'deg');
+      el.style.setProperty('--dx',(4+((i*13)%7))+'px');
+      el.style.setProperty('--dy',(-(9+((i*7)%8)))+'px');
+      el.style.setProperty('--dur',(5.6+((i*11)%17)/10)+'s');
+      el.style.setProperty('--dl',(-((i*13)%40)/10)+'s');
+      el.style.setProperty('--in',(i*55)+'ms');
+      el.innerHTML='<span class="mem-float" aria-hidden="true"><svg viewBox="0 0 32 30"><path class="mp" d="M16 29C14 27 2 19 2 11C2 5 6 2 11 2C13.4 2 15.4 3.3 16 5C16.6 3.3 18.6 2 21 2C26 2 30 5 30 11C30 19 18 27 16 29Z"/><ellipse class="mh" cx="10" cy="9" rx="3.4" ry="2.1" transform="rotate(-35 10 9)"/></svg></span>';
+      var card=document.createElement('div');
+      card.className='mem-card';card.id='mem-card-'+i;card.dataset.i=String(i);
+      card.style.setProperty('--c',col);
+      card.innerHTML='<div class="mem-text">'+esc(note.text)+'</div>'+
+        '<div class="mem-meta"><span>'+NAME[note.from]+' → '+NAME[note.to]+'</span><i>'+stamp(note.t)+'</i></div>'+
+        '<div class="mem-foot">再点爱心收起'+(note.seq?' · 第 '+Number(note.seq)+' 条':'')+'</div>';
+      (function(idx){
+        el.addEventListener('click',function(ev){ev.stopPropagation();toggleMem(idx)});
+        el.addEventListener('keydown',function(ev){
+          if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();toggleMem(idx)}
+        });
+      })(i);
+      layer.appendChild(el);
+      layer.appendChild(card);
+      memEntries.push({el:el,card:card,fx:fx,fy:fy,open:false});
+    });
+    memOpen=true;
+    layer.classList.add('show');
+    layer.setAttribute('aria-hidden','false');
+    layoutMemory();
+  }
+  function closeMemory(){
+    if(!memOpen)return;
+    memOpen=false;
+    clearMemory();
+    var layer=document.getElementById('mem-layer');
+    layer.classList.remove('show');layer.setAttribute('aria-hidden','true');
+  }
+
+  /* ---- 事件绑定 ---- */
   document.getElementById('btn-throw').addEventListener('click',throwNote);
   document.getElementById('f-text').addEventListener('keydown',function(e){if(e.key==='Enter')throwNote()});
   document.querySelectorAll('#who button').forEach(function(b){
     b.addEventListener('click',function(){setWho(b.dataset.who)})});
   document.querySelectorAll('.bottle-unit').forEach(function(u){
-    u.addEventListener('click',function(){setTarget(u.dataset.to)})});
-  document.getElementById('btn-recall').addEventListener('click',function(){
-    if(!state.notes.length)return;
-    showNote(state.notes[Math.floor(Math.random()*state.notes.length)]);
+    u.addEventListener('click',function(){setTarget(u.dataset.to)});
+    u.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();setTarget(u.dataset.to)}
+    });
   });
-  document.getElementById('btn-reset').addEventListener('click',function(){load()});
+  document.getElementById('btn-recall').addEventListener('click',triggerMemory);
+  document.getElementById('mem-shuffle').addEventListener('click',triggerMemory);
+  document.getElementById('mem-close').addEventListener('click',closeMemory);
+  document.getElementById('btn-reset').addEventListener('click',function(){if(TOKEN)loadCurrent();else toast('缺少访问令牌，请用带令牌的完整链接打开')});
   document.getElementById('btn-mute').addEventListener('click',function(){
     state.mute=!state.mute;save();
     this.textContent=state.mute?'♪×':'♪'});
+  document.getElementById('btn-celebrate').addEventListener('click',function(){
+    if(!state.stats){toast('数据还没加载好，稍等一下');return}
+    openCelebration(state.stats,false);
+  });
   document.getElementById('btn-list').addEventListener('click',function(){
     listOpen=!listOpen;editIdx=-1;
     document.getElementById('list-panel').style.display=listOpen?'block':'none';
-    if(listOpen){renderList();document.getElementById('list-panel').scrollIntoView({block:'nearest',behavior:'smooth'})}
+    if(listOpen){
+      renderList();loadArchive();
+      document.getElementById('list-panel').scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+  });
+  document.getElementById('f-month').addEventListener('change',function(){
+    state.filters.month=this.value;editIdx=-1;loadArchive();
+  });
+  document.getElementById('f-from').addEventListener('change',function(){
+    state.filters.from=this.value;editIdx=-1;loadArchive();
+  });
+  document.getElementById('f-to').addEventListener('change',function(){
+    state.filters.to=this.value;editIdx=-1;loadArchive();
+  });
+  document.getElementById('month-chips').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-month]');if(!btn)return;
+    state.filters.month=btn.dataset.month;editIdx=-1;loadArchive();
+  });
+  document.getElementById('btn-month-celebrate').addEventListener('click',function(){
+    var m=state.filters.month;
+    if(!m||m==='all')return;
+    var st=(state.archiveStats&&state.archiveStats.month===m)?state.archiveStats:findMonth(m);
+    if(st&&Number(st.total)>0)openCelebration(st,false);
   });
   document.getElementById('list-body').addEventListener('click',function(e){
     var btn=e.target.closest('button[data-act]');if(!btn)return;
@@ -674,26 +1574,72 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     if(act==='edit'){editIdx=i;renderList();return}
     if(act==='cancel'){editIdx=-1;renderList();return}
     if(act==='save'){
+      if(listBusy)return;
       var text=tr.querySelector('.ed-text').value.trim();
-      if(!text)return
-      var n=state.notes[editIdx];
+      if(!text){toast('内容不能为空');return}
+      var n=state.archive[editIdx];if(!n)return;
       var tVal=tr.querySelector('.ed-time').value;
-      var payload={content:text,from:tr.querySelector('.ed-from').value,to:tr.querySelector('.ed-to').value,
-        tag:tr.querySelector('.ed-tag').value.trim()||'暖心'};
-      if(tVal)payload.createdLocal=tVal+':00+08:00';
-      editIdx=-1;
-      api('PATCH','/api/notes/'+encodeURIComponent(n.id),payload).then(function(r){if(!r||!r.note)return;
-        var u=toLocal(r.note);n.text=u.text;n.from=u.from;n.to=u.to;n.tag=u.tag;n.t=u.t;render()});
+      var payload={content:text,from:tr.querySelector('.ed-from').value,to:tr.querySelector('.ed-to').value};
+      if(tVal&&tVal!==timeInput(n.t))payload.createdLocal=tVal+':00+08:00';
+      var idx=editIdx;editIdx=-1;listBusy=true;
+      api('PATCH','/api/notes/'+encodeURIComponent(n.id),payload).then(function(r){
+        listBusy=false;
+        if(!r||!r.note){toast('保存失败');editIdx=idx;renderList();return}
+        if(r.stats)state.stats=r.stats;
+        if(r.months)state.months=r.months;
+        toast('已保存');
+        loadCurrent();
+      });
       render();return;
     }
     if(act==='del'){
-      var n=state.notes[i];editIdx=-1;
-      api('DELETE','/api/notes/'+encodeURIComponent(n.id)).then(function(r){if(!r)return;
-        state.notes.splice(state.notes.indexOf(n),1);render()});
+      if(listBusy)return;
+      var n2=state.archive[i];if(!n2)return;
+      if(!window.confirm('删除这条夸夸？'))return;
+      editIdx=-1;listBusy=true;
+      api('DELETE','/api/notes/'+encodeURIComponent(n2.id)).then(function(r){
+        listBusy=false;
+        if(!r){toast('删除失败');renderList();return}
+        if(r.stats)state.stats=r.stats;
+        if(r.months)state.months=r.months;
+        toast('已删除');
+        loadCurrent();
+      });
     }
   });
+  /* 庆典弹层 */
+  document.getElementById('cel-close').addEventListener('click',closeCelebration);
+  document.getElementById('celebrate').addEventListener('click',function(e){if(e.target===this)closeCelebration()});
+  document.getElementById('cel-replay').addEventListener('click',function(){
+    if(!celStats)return;
+    startFx(celStats);playCelebrationTune();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(celebrating)closeCelebration();
+    else if(memOpen)closeMemory();
+  });
+  window.addEventListener('resize',function(){
+    if(celebrating)fxResize();
+    if(memOpen)layoutMemory();
+  });
+
+  /* ---- 跨月自动刷新：1 号清空瓶内爱心，最后一天自动庆典 ---- */
+  lastDateKey=bjDateKey();
+  setInterval(function(){
+    var d=bjDateKey();
+    if(d!==lastDateKey){lastDateKey=d;if(TOKEN)loadCurrent()}
+  },60000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)return;
+    var d=bjDateKey();
+    if(d!==lastDateKey){lastDateKey=d;if(TOKEN)loadCurrent()}
+  });
+
   document.getElementById('btn-mute').textContent=state.mute?'♪×':'♪';
-  load();
+  render();
+  if(!TOKEN){toast('缺少访问令牌，请用带令牌的完整链接打开')}
+  else{loadCurrent()}
 })();
 </script>
 </body>
