@@ -291,7 +291,8 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .list-panel .row-act.del{color:#bb6a6a}
 .list-panel .ed-input,.list-panel .ed-sel{width:100%;border:1px solid var(--amber);border-radius:7px;
   padding:5px 7px;font-size:12px;font-family:inherit;color:var(--ink);background:#fff}
-.list-panel .ed-actions{display:flex;gap:4}
+.list-panel .ed-time{min-width:158px;font-size:11.5px}
+.list-panel .ed-actions{display:flex;gap:4px}
 .list-panel .ed-actions button{border:0;border-radius:7px;padding:5px 9px;font-size:11.5px;
   font-family:inherit;cursor:pointer;background:var(--amber);color:#fff;font-weight:700}
 .list-panel .ed-actions button.gh{background:#f1e8d8;color:#8a5a1c}
@@ -398,7 +399,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     <div class="links"><button class="listbtn" id="btn-list">记录</button>
       <button id="btn-recall">回忆</button><button id="btn-mute">♪</button><button id="btn-reset">刷新</button></div>
     <div class="list-panel" id="list-panel" style="display:none">
-      <div class="list-scroll"><table><thead><tr><th>#</th><th>投</th><th>瓶</th><th>内容</th><th>时间</th><th></th></tr></thead>
+      <div class="list-scroll"><table><thead><tr><th>#</th><th>投</th><th>瓶</th><th>内容</th><th>分类</th><th>时间</th><th></th></tr></thead>
         <tbody id="list-body"></tbody></table></div>
     </div>
     <div class="recall" id="recall-box" style="display:none"><span id="recall-text"></span><b id="recall-meta"></b></div>
@@ -424,8 +425,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
         return r.json().catch(function(e){console.error('[kuakua]',url,'JSON解析失败',e);return null});
       }).catch(function(e){console.error('[kuakua]',method,url,'网络错误',e);return null});
   }
-  function toLocal(n){return {id:n.id,from:n.from,to:n.to,text:n.content,
-    t:n.createdLocal||new Date(n.createdAt).toISOString()}}
+  function toLocal(n){return {id:n.id,seq:n.seq,from:n.from,to:n.to,text:n.content,
+    tag:n.tag||'暖心',t:n.createdLocal||new Date(n.createdAt).toISOString()}}
   function load(){return api('GET','/api/notes').then(function(r){if(!r)return;
     state.notes=r.notes.slice().sort(function(a,b){return a.createdAt-b.createdAt}).map(toLocal);render()})}
   function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -435,9 +436,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
   function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
     clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2600)}
   function z(n){return String(n).padStart(2,'0')}
-  function stamp(iso){var d=new Date(iso);
-    return d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
-  function dayKey(iso){var d=new Date(iso);return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+  /* 时间统一按 +08:00 显示与计算（与后端 dayKey / createdLocal 口径一致，不受浏览器时区影响） */
+  function bjPart(iso){var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m?{y:m[1],mo:m[2],d:m[3],h:m[4],mi:m[5]}:null}
+  function stamp(iso){var p=bjPart(iso);if(p)return p.y+'.'+p.mo+'.'+p.d+' '+p.h+':'+p.mi;
+    var d=new Date(iso);return d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
+  function dayKey(iso){var p=bjPart(iso);if(p)return p.y+'-'+p.mo+'-'+p.d;
+    var d=new Date(iso);return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+  function timeInput(iso){var p=bjPart(iso);return p?(p.y+'-'+p.mo+'-'+p.d+'T'+p.h+':'+p.mi):''}
   function reduceMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
   /* 特效音乐：Web Audio 实时合成，无音频文件、无外链 */
   function playChime(){
@@ -553,7 +559,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+NAME[k]+'</option>'}).join('')}
   function renderList(){
     var body=document.getElementById('list-body');
-    if(!state.notes.length){body.innerHTML='<tr><td colspan="6" style="text-align:center;color:#9a8b7c">—</td></tr>';return}
+    if(!state.notes.length){body.innerHTML='<tr><td colspan="7" style="text-align:center;color:#9a8b7c">—</td></tr>';return}
     var rows=[];
     for(var i=state.notes.length-1;i>=0;i--){
       var n=state.notes[i];
@@ -562,11 +568,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
           '<td><select class="ed-sel ed-from">'+opts(n.from)+'</select></td>'+
           '<td><select class="ed-sel ed-to">'+opts(n.to)+'</select></td>'+
           '<td><input class="ed-input ed-text" maxlength="140" value="'+esc(n.text)+'"></td>'+
-          '<td class="time-cell">'+stamp(n.t)+'</td>'+
+          '<td><input class="ed-input ed-tag" maxlength="20" value="'+esc(n.tag)+'"></td>'+
+          '<td class="time-cell"><input type="datetime-local" class="ed-input ed-time" value="'+timeInput(n.t)+'"></td>'+
           '<td><div class="ed-actions"><button data-act="save">保存</button><button class="gh" data-act="cancel">取消</button></div></td></tr>');
       }else{
         rows.push('<tr><td>第 '+(i+1)+' 条</td><td>'+NAME[n.from]+'</td><td>'+NAME[n.to]+'</td>'+
-          '<td>'+esc(n.text)+'</td><td class="time-cell">'+stamp(n.t)+'</td>'+
+          '<td>'+esc(n.text)+'</td><td>'+esc(n.tag)+'</td><td class="time-cell">'+stamp(n.t)+'</td>'+
           '<td><button class="row-act" data-act="edit" data-i="'+i+'">编辑</button>'+
           '<button class="row-act del" data-act="del" data-i="'+i+'">删除</button></td></tr>');
       }
@@ -670,10 +677,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
       var text=tr.querySelector('.ed-text').value.trim();
       if(!text)return
       var n=state.notes[editIdx];
-      var payload={content:text,from:tr.querySelector('.ed-from').value,to:tr.querySelector('.ed-to').value};
+      var tVal=tr.querySelector('.ed-time').value;
+      var payload={content:text,from:tr.querySelector('.ed-from').value,to:tr.querySelector('.ed-to').value,
+        tag:tr.querySelector('.ed-tag').value.trim()||'暖心'};
+      if(tVal)payload.createdLocal=tVal+':00+08:00';
       editIdx=-1;
-      api('PATCH','/api/notes/'+encodeURIComponent(n.id),payload).then(function(r){if(!r)return;
-        n.text=payload.content;n.from=payload.from;n.to=payload.to;render()});
+      api('PATCH','/api/notes/'+encodeURIComponent(n.id),payload).then(function(r){if(!r||!r.note)return;
+        var u=toLocal(r.note);n.text=u.text;n.from=u.from;n.to=u.to;n.tag=u.tag;n.t=u.t;render()});
       render();return;
     }
     if(act==='del'){

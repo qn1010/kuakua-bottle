@@ -241,6 +241,21 @@ const server = http.createServer(async (req, res) => {
           db.prepare(`UPDATE notes SET ${col}=?,edited_at=? WHERE id=?`).run(v, nowMs(), old.id);
           audit('edit', old.id, k, old[col], v);
         }
+        // 修改时间：按 +08:00 解释输入，同步刷新 created_at / created_local / day_key
+        if (data.createdLocal != null) {
+          const mt = String(data.createdLocal).trim().match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
+          if (mt) {
+            const ms = Date.UTC(+mt[1], +mt[2] - 1, +mt[3], +mt[4], +mt[5], +(mt[6] || 0)) - CFG.tzHours * 3600 * 1000;
+            if (Number.isFinite(ms)) {
+              const lt = localOf(ms);
+              if (lt.createdLocal !== old.created_local) {
+                db.prepare(`UPDATE notes SET created_at=?,created_local=?,day_key=?,edited_at=? WHERE id=?`)
+                  .run(ms, lt.createdLocal, lt.dayKey, nowMs(), old.id);
+                audit('edit', old.id, 'createdLocal', old.created_local, lt.createdLocal);
+              }
+            }
+          }
+        }
         recalc(); db.exec('COMMIT');
       } catch (e) { db.exec('ROLLBACK'); throw e; }
       return json(res, 200, { note: noteView(db.prepare(`SELECT * FROM notes WHERE id=?`).get(old.id)), stats: stats() });
