@@ -17,7 +17,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
+body{margin:0;background:#0d1330;padding:16px;color:var(--ink);
   font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
@@ -378,13 +378,14 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 @keyframes celCard{from{opacity:0;transform:translate(-50%,26px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .celebrate-kicker{font-size:11px;letter-spacing:.22em;font-weight:800;color:#b37a1d}
 .celebrate-title{font-size:clamp(22px,4vw,31px);font-weight:900;letter-spacing:.04em;color:#8a4f12;margin:5px 0 3px}
-.celebrate-sub{font-size:13px;color:#6d6055;line-height:1.7}
-.celebrate-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.cel-pill{font-size:11.5px;background:#fff8e9;border:1px solid #efd9ae;border-radius:99px;padding:3px 11px;color:#7b5a25}
+.celebrate-sub{font-size:13px;color:#6d6055;line-height:1.7;text-wrap:balance}
+.celebrate-row{display:flex;justify-content:center;gap:clamp(3px,1.6vw,8px);flex-wrap:nowrap;width:100%;min-width:0;margin-top:10px}
+.cel-pill{font-size:clamp(10px,2.95vw,11.5px);background:#fff8e9;border:1px solid #efd9ae;border-radius:99px;
+  padding:3px clamp(5px,1.6vw,11px);color:#7b5a25;white-space:nowrap;flex:0 1 auto;min-width:0;text-align:center;line-height:1.65}
 .cel-pill b{color:#a26213}
 .cel-pill.champ{background:#ffe4ea;border-color:#f1b9c4;color:#a9475a}
-.celebrate-champs{margin-top:11px;font-size:14px;font-weight:800;color:#a9475a;min-height:20px}
-.celebrate-actions{display:flex;gap:10px;justify-content:center;margin-top:13px}
+.celebrate-champs{margin-top:11px;font-size:14px;font-weight:800;color:#a9475a;min-height:20px;text-wrap:balance}
+.celebrate-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:13px}
 .celebrate-actions button{border:0;font-family:inherit;cursor:pointer;border-radius:99px;padding:9px 18px;
   font-size:12.5px;font-weight:700;background:linear-gradient(135deg,#f6b84a,#e98b3a);color:#fff;
   box-shadow:0 6px 18px rgba(200,120,30,.35)}
@@ -402,7 +403,9 @@ h4{font-size:14.5px;margin:18px 0 6px;color:#8a5a1c}
 .demo.celebrating .bottle-unit.celebrate-champ .bottle::before{animation-duration:1.5s}
 .demo.celebrating .bottle-unit.celebrate-champ .glass{border-color:#ffe6a0}
 @media(max-width:560px){
-  .celebrate-card{bottom:4%;padding:16px 15px 14px;border-radius:20px}
+  .celebrate-card{bottom:4%;width:min(420px,calc(100% - 12px));max-height:calc(100% - 24px);overflow-y:auto;
+    padding:16px 12px 14px;border-radius:20px}
+  .celebrate-sub{font-size:12.5px}
   .celebrate-actions button{padding:8px 14px;font-size:12px}
 }
 /* ===== 回忆模式：十颗悬浮爱心 + 可收起纸条卡片 ===== */
@@ -484,15 +487,68 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
-  body{padding:8px}
+  body{padding:10px}
   .demo{padding:10px 6px;border-radius:18px}
-  .bottles{flex-wrap:nowrap;gap:0;min-height:300px;align-items:flex-end}
-  .bottle-unit{width:33.333%}
+  /* 手机端三个瓶子改为上下纵向排列，避免横向重叠裁切 */
+  .bottles{flex-direction:column;flex-wrap:nowrap;gap:8px;min-height:0;align-items:center;padding:8px 0 18px}
+  .bottle-unit{width:100%;max-width:260px;flex:none}
+  .bottle-unit:hover{transform:none}
+  .bottle-unit.active{transform:scale(1.03) translateY(-2px)}
+  .bottle-unit .cnt{min-height:18px;line-height:18px}
   .bottle-unit .name{font-size:12px}
-  .bottle{transform:scale(.54);transform-origin:top center;height:306px;margin-bottom:-140px}
-  .bottle-unit.active .bottle{transform:scale(.6)}
+  .bottle{margin:2px auto -128px;height:306px;transform:scale(.58);transform-origin:top center}
+  .bottle-unit.active .bottle{transform:scale(.63)}
   .composer{padding:12px 10px}
+  .who{gap:6px}
+  .who button{padding:6px 12px}
+  /* 操作区可换行、加大点按区域；统计/提示条自适应换行 */
+  .links{flex-wrap:wrap;gap:4px 6px}
+  .links button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px}
+  .links .listbtn{padding:6px 14px}
+  .demo-stats{gap:6px 8px}
+  .demo-stats span{padding:4px 10px;font-size:11.5px;line-height:1.6;max-width:100%}
+  .stats-grid{gap:8px}
+  .stat-card{padding:10px 11px;min-width:0}
   .stat-card .v{font-size:17px}
+  .toast{max-width:calc(100vw - 24px);text-align:center}
+  /* 月度记录：筛选一行两项、月份卡片两列、记录改为卡片式，不再横向挤压 */
+  .list-panel{padding:13px 11px}
+  .rec-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:10px}
+  .rec-filters label{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;font-size:11px}
+  .rec-filters label:first-child{grid-column:1 / -1}
+  .rec-filters select{width:100%;min-width:0;height:34px;padding:5px 8px}
+  .month-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .month-chip{width:100%;padding:6px 9px}
+  .rec-summary{gap:6px 10px}
+  .list-scroll{max-height:min(52vh,360px);overflow-x:hidden}
+  .list-panel table{display:block;width:100%;min-width:0;font-size:12px}
+  .list-panel thead{display:none}
+  .list-panel tbody{display:block}
+  .list-panel tbody tr{display:block}
+  .list-panel tbody tr:not(.rec-row){padding:22px 0;text-align:center;color:var(--ink3)}
+  .list-panel tbody tr:not(.rec-row) td{display:block;padding:0;border:0;text-align:center}
+  .list-panel tbody tr.rec-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;padding:10px;border-bottom:1px solid var(--line2)}
+  .list-panel tbody tr.rec-row:last-child{border-bottom:0}
+  .list-panel tbody tr.rec-row td{display:block;padding:0;border:0;min-width:0}
+  .list-panel tbody tr.rec-row td:nth-child(1){font-size:11px;color:var(--ink3);white-space:nowrap}
+  .list-panel tbody tr.rec-row td:nth-child(2){font-size:11px;font-weight:700;color:#39788e;background:var(--dad-l);border-radius:99px;padding:1px 7px;line-height:1.65}
+  .list-panel tbody tr.rec-row td:nth-child(2)::after{content:" →";color:var(--ink3);font-weight:400}
+  .list-panel tbody tr.rec-row td:nth-child(3){font-size:11px;font-weight:700;color:#8a5a1c;background:var(--amber-l);border-radius:99px;padding:1px 7px;line-height:1.65}
+  .list-panel tbody tr.rec-row td:nth-child(4){order:5;flex:1 0 100%;font-size:13.5px;line-height:1.65;word-break:break-word;padding:2px 0 1px}
+  .list-panel tbody tr.rec-row td:nth-child(5){order:6;flex:1 0 100%;font-size:11px;color:var(--ink3);white-space:normal}
+  .list-panel tbody tr.rec-row td:nth-child(6){order:4;margin-left:auto;display:flex;gap:2px;flex:none}
+  .list-panel tbody tr.rec-row td:nth-child(6) .row-act{font-size:12px;padding:5px 7px;border-radius:7px}
+  .list-panel tbody tr.rec-row.editing td:nth-child(1){flex:none}
+  .list-panel tbody tr.rec-row.editing td:nth-child(2),
+  .list-panel tbody tr.rec-row.editing td:nth-child(3){flex:1 1 64px;background:none;padding:0}
+  .list-panel tbody tr.rec-row.editing td:nth-child(2)::after{content:none}
+  .list-panel tbody tr.rec-row.editing td:nth-child(4){flex:1 0 100%;order:5;padding:0}
+  .list-panel tbody tr.rec-row.editing td:nth-child(5){flex:1 0 100%;order:6;padding:0}
+  .list-panel tbody tr.rec-row.editing td:nth-child(6){order:7}
+  .list-panel .ed-time{min-width:0;width:100%}
+  .list-panel .ed-text{width:100%}
+  .list-panel .ed-actions{gap:6px}
+  .list-panel tbody tr.rec-row.editing .ed-actions button{min-height:30px;padding:6px 11px;font-size:12px;border-radius:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
@@ -510,7 +566,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
 }
 </style>
 </head>
-<body style="margin:0;background:#0d1330;padding:16px">
+<body>
 <div class="demo">
     <div class="stars"><i style="left:6%;top:12%;font-size:20px;animation-delay:0s">★</i>
       <i style="left:19%;top:36%;font-size:12px;animation-delay:.7s">★</i><i style="left:31%;top:8%;font-size:14px;animation-delay:1.4s">★</i>
@@ -971,14 +1027,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color
     for(var i=state.archive.length-1;i>=0;i--){
       var n=state.archive[i];
       if(editIdx===i){
-        rows.push('<tr><td>第 '+(n.seq||i+1)+' 条</td>'+
+        rows.push('<tr class="rec-row editing"><td>第 '+(n.seq||i+1)+' 条</td>'+
           '<td><select class="ed-sel ed-from">'+opts(n.from)+'</select></td>'+
           '<td><select class="ed-sel ed-to">'+opts(n.to)+'</select></td>'+
           '<td><input class="ed-input ed-text" maxlength="140" value="'+esc(n.text)+'"></td>'+
           '<td class="time-cell"><input type="datetime-local" class="ed-input ed-time" value="'+timeInput(n.t)+'"></td>'+
           '<td><div class="ed-actions"><button data-act="save">保存</button><button class="gh" data-act="cancel">取消</button></div></td></tr>');
       }else{
-        rows.push('<tr><td>第 '+(n.seq||i+1)+' 条</td><td>'+NAME[n.from]+'</td><td>'+NAME[n.to]+'</td>'+
+        rows.push('<tr class="rec-row"><td>第 '+(n.seq||i+1)+' 条</td><td>'+NAME[n.from]+'</td><td>'+NAME[n.to]+'</td>'+
           '<td>'+esc(n.text)+'</td><td class="time-cell">'+stamp(n.t)+'</td>'+
           '<td><button class="row-act" data-act="edit" data-i="'+i+'">编辑</button>'+
           '<button class="row-act del" data-act="del" data-i="'+i+'">删除</button></td></tr>');
